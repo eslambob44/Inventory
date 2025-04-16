@@ -174,6 +174,46 @@ namespace Data_Access_Layer
             return IsFound;
         }
 
+
+        static public bool Find(string NationalNo , ref int? PersonID, ref string FirstName, ref string SecondName, ref string ThirdName,
+            ref string LastName, ref DateTime? DateOfBirth, ref byte? Gender, ref string Phone)
+        {
+            bool IsFound = false;
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    string Query = @"Select * From People
+                                    Where NationalNo = @NationalNo";
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    {
+                        Command.Parameters.AddWithValue("@NationalNo", NationalNo);
+                        Connection.Open();
+                        using (SqlDataReader Reader = Command.ExecuteReader())
+                        {
+                            if (Reader.Read())
+                            {
+                                IsFound = true;
+                                PersonID = (int)Reader["PersonID"];
+                                FirstName = (string)Reader["FirstName"];
+                                SecondName = (Reader["SecondName"] == DBNull.Value) ? null : (string)Reader["SecondName"];
+                                ThirdName = (Reader["ThirdName"] == DBNull.Value) ? null : (string)Reader["ThirdName"];
+                                LastName = (string)Reader["LastName"];
+                                DateOfBirth = (DateTime)Reader["DateOfBirth"];
+                                Gender = (byte)Reader["Gender"];
+                                Phone = (string)Reader["Phone"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                ErrorEvent?.Invoke(e);
+            }
+            return IsFound;
+        }
+
         static public DataTable List()
         {
             DataTable dtPeople = new DataTable();

@@ -1,0 +1,194 @@
+﻿using Data_Access_Layer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using Utility;
+
+namespace Business_Layer
+{
+    /// <summary>
+    /// a class that represent an actual person in the database
+    /// </summary>
+    public class clsPerson
+    {
+        private enum enMode { AddNew , Update}
+        private enMode _Mode;
+        public uint? ID { get; private set; }
+        public string NationalNumber { get; set; }
+        public string FirstName { get; set; }
+        public string SecondName { get; set; }  
+        public string ThirdName { get; set; }
+        public string LastName { get; set; }
+        public string FullName { get
+            {
+                return FirstName + ((string.IsNullOrEmpty(SecondName)) ? null : ($" {SecondName}")) +
+                    ((string.IsNullOrEmpty(ThirdName)) ? null : ($" {ThirdName}")) + LastName;
+            } 
+        }
+        public DateTime? DateOfBirth { get; set; }
+        public short? Age { get
+            {
+                return GetAge();
+            } 
+        }
+
+        private short? GetAge()
+        {
+            if (DateOfBirth == null) return null;
+
+            DateTime Now = DateTime.Now;
+            short? Age = (short?)(Now.Year - DateOfBirth.Value.Year);
+            Now = Now.AddYears(-Age.Value);
+            return (Now < DateOfBirth.Value) ? (short?)(Age.Value - 1) : Age;
+        }
+
+        public enum enGender { Male=0, Female=1}
+        public enGender? Gender { get; set; }
+        public string Phone { get; set; }
+        
+        static clsPerson()
+        {
+            
+            clsLogger.SourceName = "Inventory";
+            clsPersonData.ErrorEvent += clsLogger.Log;
+        }
+        
+
+        /// <summary>
+        /// the constructor if you want to add a person
+        /// </summary>
+        public clsPerson()
+        {
+            
+            _Mode = enMode.AddNew;
+            ID = null;
+            NationalNumber = null;
+            FirstName = null;
+            SecondName = null;
+            ThirdName = null;
+            LastName = null;
+            DateOfBirth = null;
+            Gender = null;
+            Phone = null;
+        }
+
+
+
+        private clsPerson ( uint iD, string NationalNumber ,  string firstName, string secondName, string thirdName, string lastName, DateTime? dateOfBirth, enGender? gender, string phone)
+        {
+            
+            _Mode = enMode.Update;
+            ID = iD;
+            this.NationalNumber = NationalNumber;
+            FirstName = firstName;
+            SecondName = secondName;
+            ThirdName = thirdName;
+            LastName = lastName;
+            DateOfBirth = dateOfBirth;
+            Gender = gender;
+            Phone = phone;
+        }
+        /// <summary>
+        /// Find Person by Person ID
+        /// </summary>
+        /// <param name="PersonID"></param>
+        /// <returns>Returns an object full of person info and null if personID is not found in database</returns>
+        static public clsPerson Find(uint PersonID)
+        {
+            string FirstName , SecondName, ThirdName,LastName , Phone , NationalNo;  
+            FirstName= SecondName=ThirdName = LastName= Phone= NationalNo = null;   
+            DateTime? DateOfBirth = null;
+            byte? Gender = null;
+            if(clsPersonData.Find((int)PersonID, ref NationalNo, ref FirstName , ref SecondName , ref ThirdName , ref LastName , ref DateOfBirth
+                , ref Gender , ref Phone))
+            {
+                return new clsPerson(PersonID , NationalNo, FirstName , SecondName , ThirdName ,LastName,DateOfBirth,(enGender)Gender , Phone); 
+            }
+            else return null;
+            
+        }
+
+
+        /// <summary>
+        /// Find Person by National Number
+        /// </summary>
+        /// <param name="NationalNumber"></param>
+        /// <returns>Returns an object full of person info and null if National number is not found in database</returns>
+        static public clsPerson Find(string NationalNumber)
+        {
+            string FirstName, SecondName, ThirdName, LastName, Phone;
+            FirstName = SecondName = ThirdName = LastName = Phone = null;
+            DateTime? DateOfBirth = null;
+            byte? Gender = null;
+            int? PersonID = null;
+            if (clsPersonData.Find(NationalNumber, ref PersonID, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref DateOfBirth
+                , ref Gender, ref Phone))
+            {
+                return new clsPerson((uint)PersonID.Value, NationalNumber, FirstName, SecondName, ThirdName, LastName, DateOfBirth, (enGender)Gender, Phone);
+            }
+            else return null;
+        }
+
+        /// <summary>
+        /// Delete Person from database
+        /// </summary>
+        /// <param name="PersonID"></param>
+        /// <returns>return if the person is deleted or he is linked to another entity</returns>
+        static public bool Delete(uint PersonID)
+        {
+            return clsPersonData.Delete((int)PersonID);
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>data table of all people in the database</returns>
+        static public DataTable List()
+        {
+            return clsPersonData.List();
+        }
+
+        private bool _Update()
+        {
+            return clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName, ThirdName,LastName,DateOfBirth.Value , (byte)Gender , Phone) ;
+        }
+
+        private bool _AddNew()
+        {
+            uint? ID = clsPersonData.Insert(NationalNumber,FirstName, SecondName, ThirdName, LastName,DateOfBirth.Value , (byte)Gender, Phone);
+            if(ID.HasValue)
+            {
+                this.ID = ID;
+                return true;
+            }
+            else return false;
+        }
+        /// <summary>
+        /// save the current person into database
+        /// if you get the object from the default constructor the person will be inserted
+        /// if you get the object from the find method or after using this method to insert a person the person will be updated
+        /// </summary>
+        /// <returns>if person saved to the database</returns>
+        public bool Save()
+        {
+            switch(_Mode)
+            {
+                case enMode.AddNew:
+                    if(_AddNew())
+                    {
+                        _Mode = enMode.Update;
+                        return true;
+                    }
+                    else return false ;
+                case enMode.Update:
+                    return _Update();
+                default:
+                    return false;
+            }
+        }
+
+    }
+}

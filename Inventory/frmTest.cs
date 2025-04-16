@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace Inventory
 {
-    public partial class frmTest : Form
+    public partial class frmTest : clsBaseForm
     {
         public frmTest()
         {

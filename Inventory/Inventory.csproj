@@ -52,9 +52,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="clsBaseForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="clsBaseForm.cs" />
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>

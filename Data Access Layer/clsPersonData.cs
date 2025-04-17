@@ -221,7 +221,7 @@ namespace Data_Access_Layer
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select PersonID as [ID] , NationalNo as[National Number] , [Full Name] = FirstName +
+                    string Query = @"Select PersonID as [Person ID] , NationalNo as[National Number] , [Full Name] = FirstName +
                                 (case
                                 	when SecondName is null then ''
                                 	else ' '+SecondName

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Inventory.People;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,13 @@ namespace Inventory
         public frmMain()
         {
             InitializeComponent();
+        }
+
+        private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManagePeople frm = new frmManagePeople();
+
+            frm.Show();
         }
     }
 }

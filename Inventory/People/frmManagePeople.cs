@@ -31,7 +31,8 @@ namespace Inventory.People
         void _LoadDGV()
         {
             dgvPeople.DataSource = _dtPeople.DefaultView;
-            lblRecords.Text = "#Records: "+dgvPeople.Rows.Count.ToString();
+            base.ApplyFilter(_Filter , "" , dtPeople.DefaultView);
+            lblRecords.Text = $"#Records: {dtPeople.DefaultView.Count}";
         }
 
         
@@ -48,7 +49,7 @@ namespace Inventory.People
             this.Close();
         }
 
-        enum enFilter { None , PersonID , NationalNo , FullName , Gender}
+        enum enFilter { None , [IntFilter]PersonID , NationalNo , FullName ,[MultipleChoices("All")]Gender}
 
         enFilter _Filter;
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
@@ -73,19 +74,19 @@ namespace Inventory.People
                     break;
             }
 
-            
+            base.ApplyFilter(_Filter, "", _dtPeople.DefaultView);
         }
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            
+            base.ApplyFilter(_Filter , txtFilter.Text , dtPeople.DefaultView , cbFilter.Text);
         }
 
         private void txtFilter_KeyPress(object sender, KeyPressEventArgs e)
         {
             if(_Filter == enFilter.PersonID)
             {
-                if(!char.IsDigit(e.KeyChar) && char.IsControl(e.KeyChar))
+                if(!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
                 {
                     e.Handled = true;
                 }
@@ -94,7 +95,7 @@ namespace Inventory.People
 
         private void cbGender_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+            base.ApplyFilter(_Filter, cbGender.Text, dtPeople.DefaultView, cbFilter.Text);
         }
     }
 }

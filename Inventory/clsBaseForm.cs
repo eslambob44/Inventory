@@ -28,7 +28,7 @@ namespace Inventory
         }
     }
 
-    public class clsBaseForm : Form
+      public class clsBaseForm : Form
     {
         public clsBaseForm()
         {

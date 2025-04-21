@@ -52,6 +52,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsBaseControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="clsBaseForm.cs" />
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
@@ -64,6 +67,12 @@
     </Compile>
     <Compile Include="frmTest.Designer.cs">
       <DependentUpon>frmTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\Controls\ctrlShowPersonInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\Controls\ctrlShowPersonInfo.Designer.cs">
+      <DependentUpon>ctrlShowPersonInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="People\frmManagePeople.cs">
       <SubType>Form</SubType>

@@ -35,6 +35,7 @@ namespace Business_Layer
                 return GetAge();
             } 
         }
+        public string ImagePath { get; set; }
 
         private short? GetAge()
         {
@@ -74,11 +75,14 @@ namespace Business_Layer
             DateOfBirth = null;
             Gender = null;
             Phone = null;
+            ImagePath = null;
         }
 
 
 
-        private clsPerson ( uint iD, string NationalNumber ,  string firstName, string secondName, string thirdName, string lastName, DateTime? dateOfBirth, enGender? gender, string phone)
+        private clsPerson ( uint iD, string NationalNumber ,  string firstName, string secondName
+            , string thirdName, string lastName, DateTime? dateOfBirth, enGender? gender
+            , string phone , string ImagePath)
         {
             
             _Mode = enMode.Update;
@@ -91,6 +95,7 @@ namespace Business_Layer
             DateOfBirth = dateOfBirth;
             Gender = gender;
             Phone = phone;
+            this.ImagePath = ImagePath;
         }
         /// <summary>
         /// Find Person by Person ID
@@ -99,14 +104,15 @@ namespace Business_Layer
         /// <returns>Returns an object full of person info and null if personID is not found in database</returns>
         static public clsPerson Find(uint PersonID)
         {
-            string FirstName , SecondName, ThirdName,LastName , Phone , NationalNo;  
-            FirstName= SecondName=ThirdName = LastName= Phone= NationalNo = null;   
+            string FirstName , SecondName, ThirdName,LastName , Phone , NationalNo , ImagePath;  
+            FirstName= SecondName=ThirdName = LastName= Phone= NationalNo =ImagePath= null;   
             DateTime? DateOfBirth = null;
             byte? Gender = null;
             if(clsPersonData.Find((int)PersonID, ref NationalNo, ref FirstName , ref SecondName , ref ThirdName , ref LastName , ref DateOfBirth
-                , ref Gender , ref Phone))
+                , ref Gender , ref Phone , ref ImagePath))
             {
-                return new clsPerson(PersonID , NationalNo, FirstName , SecondName , ThirdName ,LastName,DateOfBirth,(enGender)Gender , Phone); 
+                return new clsPerson(PersonID , NationalNo, FirstName , SecondName , ThirdName 
+                    ,LastName,DateOfBirth,(enGender)Gender , Phone , ImagePath); 
             }
             else return null;
             
@@ -120,15 +126,17 @@ namespace Business_Layer
         /// <returns>Returns an object full of person info and null if National number is not found in database</returns>
         static public clsPerson Find(string NationalNumber)
         {
-            string FirstName, SecondName, ThirdName, LastName, Phone;
-            FirstName = SecondName = ThirdName = LastName = Phone = null;
+            string FirstName, SecondName, ThirdName, LastName, Phone , ImagePath;
+            FirstName = SecondName = ThirdName = LastName = Phone = ImagePath = null;
             DateTime? DateOfBirth = null;
             byte? Gender = null;
             int? PersonID = null;
-            if (clsPersonData.Find(NationalNumber, ref PersonID, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref DateOfBirth
-                , ref Gender, ref Phone))
+            if (clsPersonData.Find(NationalNumber, ref PersonID, ref FirstName, ref SecondName
+                , ref ThirdName, ref LastName, ref DateOfBirth
+                , ref Gender, ref Phone , ref ImagePath))
             {
-                return new clsPerson((uint)PersonID.Value, NationalNumber, FirstName, SecondName, ThirdName, LastName, DateOfBirth, (enGender)Gender, Phone);
+                return new clsPerson((uint)PersonID.Value, NationalNumber, FirstName, SecondName
+                    , ThirdName, LastName, DateOfBirth, (enGender)Gender, Phone, ImagePath);
             }
             else return null;
         }
@@ -153,12 +161,14 @@ namespace Business_Layer
 
         private bool _Update()
         {
-            return clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName, ThirdName,LastName,DateOfBirth.Value , (byte)Gender , Phone) ;
+            return clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName
+                , ThirdName,LastName,DateOfBirth.Value , (byte)Gender , Phone, ImagePath) ;
         }
 
         private bool _AddNew()
         {
-            uint? ID = clsPersonData.Insert(NationalNumber,FirstName, SecondName, ThirdName, LastName,DateOfBirth.Value , (byte)Gender, Phone);
+            uint? ID = clsPersonData.Insert(NationalNumber,FirstName, SecondName, ThirdName
+                , LastName,DateOfBirth.Value , (byte)Gender, Phone, ImagePath);
             if(ID.HasValue)
             {
                 this.ID = ID;

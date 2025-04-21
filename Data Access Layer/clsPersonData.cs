@@ -14,16 +14,19 @@ namespace Data_Access_Layer
 
         static public event Action<Exception> ErrorEvent;
         static public uint? Insert(string NationalNo,string FirstName, string SecondName, string ThirdName, string LastName
-            , DateTime DateOfBirth, byte Gender, string Phone)
+            , DateTime DateOfBirth, byte Gender, string Phone , string ImagePath)
         {
             uint? PersonID = null;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Insert Into People 
+                    string Query = @"Insert Into People (FirstName , SecondName , ThirdName 
+                                    , LastName 
+                                    , DateOfBirth , Phone , Gender , NationalNo , ImagePath)
                                     Values
-                                    (@NationalNo,@FirstName , @SecondName,@ThirdName,@LastName,@DateOfBirth,@Phone,@Gender);
+                                    (@FirstName , @SecondName,@ThirdName,@LastName,@DateOfBirth
+                                    ,@Phone,@Gender,@NationalNo,@ImagePath);
                                     Select SCOPE_IDENTITY();";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
@@ -43,6 +46,11 @@ namespace Data_Access_Layer
                         Command.Parameters.AddWithValue("@Phone", Phone);
                         Command.Parameters.AddWithValue("@Gender", Gender);
 
+                        if (string.IsNullOrEmpty(ImagePath))
+                            Command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+                        else
+                            Command.Parameters.AddWithValue("@ImagePath", ImagePath);
+
                         Connection.Open();
                         object Result = Command.ExecuteScalar();
                         if (Result != null && uint.TryParse(Result.ToString(), out uint Temp))
@@ -58,7 +66,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Update(int PersonID , string NationalNo, string FirstName, string SecondName, string ThirdName
-            , string LastName, DateTime DateOfBirth, byte Gender, string Phone)
+            , string LastName, DateTime DateOfBirth, byte Gender, string Phone , string ImagePath)
         {
             bool IsUpdated = false;
             try
@@ -75,6 +83,7 @@ namespace Data_Access_Layer
                                      ,[DateOfBirth] =@DateOfBirth
                                      ,[Phone] = @Phone
                                      ,[Gender] =@Gender
+                                     ,[ImagePath] = @ImagePath
                                 WHERE PersonID = @PersonID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
@@ -94,6 +103,10 @@ namespace Data_Access_Layer
                         Command.Parameters.AddWithValue("@DateOfBirth", DateOfBirth);
                         Command.Parameters.AddWithValue("@Phone", Phone);
                         Command.Parameters.AddWithValue("@Gender", Gender);
+                        if (string.IsNullOrEmpty(ImagePath))
+                            Command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+                        else
+                            Command.Parameters.AddWithValue("@ImagePath", ImagePath);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
                         IsUpdated = RowsAffected > 0;
@@ -136,7 +149,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Find(int PersonID,ref string NationalNo, ref string FirstName, ref string SecondName, ref string ThirdName,
-            ref string LastName, ref DateTime? DateOfBirth, ref byte? Gender, ref string Phone)
+            ref string LastName, ref DateTime? DateOfBirth, ref byte? Gender, ref string Phone , ref string ImagePath)
         {
             bool IsFound = false;
             try
@@ -162,6 +175,7 @@ namespace Data_Access_Layer
                                 DateOfBirth = (DateTime)Reader["DateOfBirth"];
                                 Gender = (byte)Reader["Gender"];
                                 Phone = (string)Reader["Phone"];
+                                ImagePath = (Reader["ImagePath"] != DBNull.Value) ? (string)Reader["ImagePath"] : null;
                             }
                         }
                     }
@@ -176,7 +190,7 @@ namespace Data_Access_Layer
 
 
         static public bool Find(string NationalNo , ref int? PersonID, ref string FirstName, ref string SecondName, ref string ThirdName,
-            ref string LastName, ref DateTime? DateOfBirth, ref byte? Gender, ref string Phone)
+            ref string LastName, ref DateTime? DateOfBirth, ref byte? Gender, ref string Phone ,ref string ImagePath)
         {
             bool IsFound = false;
             try
@@ -202,6 +216,8 @@ namespace Data_Access_Layer
                                 DateOfBirth = (DateTime)Reader["DateOfBirth"];
                                 Gender = (byte)Reader["Gender"];
                                 Phone = (string)Reader["Phone"];
+                                ImagePath = (Reader["ImagePath"] != DBNull.Value) ? (string)Reader["ImagePath"] : null;
+
                             }
                         }
                     }

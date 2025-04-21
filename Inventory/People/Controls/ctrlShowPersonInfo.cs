@@ -1,0 +1,77 @@
+﻿using Business_Layer;
+using Inventory.Properties;
+using Inventory.Util;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Inventory.People.Controls
+{
+    public partial class ctrlShowPersonInfo : clsBaseControl
+    {
+        clsPerson _Person;
+        
+        public string ErrorMessage = "Person ID is not exists!";
+        public ctrlShowPersonInfo()
+        {
+            InitializeComponent();
+            
+        }
+
+        
+
+        public void FindPerson(uint PersonID)
+        {
+            _Person = clsPerson.Find(PersonID);
+            bool  IsFound = _Person != null;
+            if (!IsFound)
+            {
+                MessageBox.Show(ErrorMessage, "Person not found", MessageBoxButtons.OK
+                    , MessageBoxIcon.Error);
+                _LoadEmptyPerson();
+            }
+            else
+            {
+                _LoadControl();
+            }
+        }
+
+        private void ctrlShowPersonInfo_Load(object sender, EventArgs e)
+        {
+            
+        }
+
+        void _LoadEmptyPerson()
+        {
+            lblPersonID.Text = "??";
+            lblFullName.Text = "??";
+            lblNationalNo.Text = "??";
+            lblGendor.Text = "??";
+            lblDateOfBirth.Text = "??";
+            lblPhone.Text = "??";
+            ctrlPersonImage1.SetImage(null, clsPerson.enGender.Male);
+        }
+
+        void _LoadControl()
+        {
+            lblPersonID .Text = _Person.ID.ToString();
+            lblFullName .Text = _Person.FullName.ToString();
+            lblNationalNo.Text = _Person.NationalNumber.ToString();
+            lblGendor.Text = _Person.Gender.ToString();
+            lblDateOfBirth.Text = clsFormat.Format(_Person.DateOfBirth.Value);
+            lblPhone.Text = _Person.Phone.ToString();
+            ctrlPersonImage1.SetImage(_Person.ImagePath, clsPerson.enGender.Male);
+            pbGendor.Image = (_Person.Gender == clsPerson.enGender.Male) ?
+                Resources.Man_32 : Resources.Woman_32;
+        }
+
+
+    }
+}

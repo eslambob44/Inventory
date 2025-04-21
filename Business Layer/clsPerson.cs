@@ -26,7 +26,7 @@ namespace Business_Layer
         public string FullName { get
             {
                 return FirstName + ((string.IsNullOrEmpty(SecondName)) ? null : ($" {SecondName}")) +
-                    ((string.IsNullOrEmpty(ThirdName)) ? null : ($" {ThirdName}")) + LastName;
+                    ((string.IsNullOrEmpty(ThirdName)) ? null : ($" {ThirdName}")) +" "+ LastName;
             } 
         }
         public DateTime? DateOfBirth { get; set; }

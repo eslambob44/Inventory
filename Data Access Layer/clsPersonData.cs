@@ -230,7 +230,7 @@ namespace Data_Access_Layer
             return IsFound;
         }
 
-        static public DataTable List()
+        async static public Task<DataTable> List()
         {
             DataTable dtPeople = new DataTable();
             try
@@ -259,7 +259,7 @@ namespace Data_Access_Layer
                     {
                         Connection.Open();
 
-                        using (SqlDataReader Reader = Command.ExecuteReader())
+                        using ( SqlDataReader Reader = await Command.ExecuteReaderAsync())
                         {
                             if (Reader.HasRows)
                             {

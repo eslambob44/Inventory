@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -25,8 +26,12 @@ namespace Business_Layer
         public string LastName { get; set; }
         public string FullName { get
             {
-                return FirstName + ((string.IsNullOrEmpty(SecondName)) ? null : ($" {SecondName}")) +
-                    ((string.IsNullOrEmpty(ThirdName)) ? null : ($" {ThirdName}")) +" "+ LastName;
+                StringBuilder FName = new StringBuilder(FirstName);
+                
+                FName.Append(string.IsNullOrEmpty(SecondName) ? null : $" {SecondName}");
+                FName.Append((string.IsNullOrEmpty(ThirdName)) ? null : $" {ThirdName}");
+                FName.Append($" {LastName}");
+                return FName.ToString();
             } 
         }
         public DateTime? DateOfBirth { get; set; }
@@ -36,6 +41,7 @@ namespace Business_Layer
             } 
         }
         public string ImagePath { get; set; }
+        private string _OriginalImagePath;
 
         private short? GetAge()
         {
@@ -76,6 +82,7 @@ namespace Business_Layer
             Gender = null;
             Phone = null;
             ImagePath = null;
+            _OriginalImagePath = null;
         }
 
 
@@ -96,6 +103,7 @@ namespace Business_Layer
             Gender = gender;
             Phone = phone;
             this.ImagePath = ImagePath;
+            _OriginalImagePath = ImagePath;
         }
         /// <summary>
         /// Find Person by Person ID
@@ -154,27 +162,72 @@ namespace Business_Layer
         /// 
         /// </summary>
         /// <returns>data table of all people in the database</returns>
-        static public DataTable List()
+        static public Task<DataTable> List()
         {
             return clsPersonData.List();
         }
 
         private bool _Update()
         {
-            return clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName
+            if(ImagePath != _OriginalImagePath)
+            {
+                _SetImagePath();
+            }
+
+            bool IsUpdated =  clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName
                 , ThirdName,LastName,DateOfBirth.Value , (byte)Gender , Phone, ImagePath) ;
+
+            if(IsUpdated)
+            {
+                _DeleteImage(_OriginalImagePath);
+                _OriginalImagePath = ImagePath;
+                
+            }
+            else
+            {
+                _DeleteImage(ImagePath);
+                ImagePath = _OriginalImagePath;
+            }
+            return IsUpdated;
+        }
+
+        void _SetImagePath()
+        {
+            if (ImagePath != null)
+            {
+                Guid guid = Guid.NewGuid();
+                string ImageExtension = Path.GetExtension(ImagePath);
+                string NewImagePath = "C:\\Inventory-Images\\" + guid.ToString() 
+                    + ImageExtension;
+                if (clsIO.CopyFileIntoFolder(ImagePath, NewImagePath))
+                {
+                    ImagePath = NewImagePath;
+                }
+            }
+        }
+
+        void _DeleteImage(string ImagePath)
+        {
+            clsIO.DeleteFile(ImagePath);
         }
 
         private bool _AddNew()
         {
-            uint? ID = clsPersonData.Insert(NationalNumber,FirstName, SecondName, ThirdName
-                , LastName,DateOfBirth.Value , (byte)Gender, Phone, ImagePath);
-            if(ID.HasValue)
+
+            _SetImagePath();
+
+            uint? ID = clsPersonData.Insert(NationalNumber, FirstName, SecondName, ThirdName
+                , LastName, DateOfBirth.Value, (byte)Gender, Phone, ImagePath);
+            if (ID.HasValue)
             {
                 this.ID = ID;
                 return true;
             }
-            else return false;
+            else 
+            {
+                _DeleteImage(ImagePath);
+                return false;
+            }
         }
         /// <summary>
         /// save the current person into database

@@ -43,8 +43,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.gbPersonInfo = new System.Windows.Forms.GroupBox();
-            this.ctrlPersonImage1 = new Inventory.People.Controls.ctrlPersonImage();
             this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.ctrlPersonImage1 = new Inventory.People.Controls.ctrlPersonImage();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.pbGendor = new System.Windows.Forms.PictureBox();
@@ -222,16 +222,6 @@
             this.gbPersonInfo.TabStop = false;
             this.gbPersonInfo.Text = "Person Information";
             // 
-            // ctrlPersonImage1
-            // 
-            this.ctrlPersonImage1.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
-            this.ctrlPersonImage1.BackColor = System.Drawing.Color.White;
-            this.ctrlPersonImage1.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.ctrlPersonImage1.Location = new System.Drawing.Point(744, 73);
-            this.ctrlPersonImage1.Name = "ctrlPersonImage1";
-            this.ctrlPersonImage1.Size = new System.Drawing.Size(183, 170);
-            this.ctrlPersonImage1.TabIndex = 29;
-            // 
             // pictureBox8
             // 
             this.pictureBox8.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox8.Image")));
@@ -241,6 +231,17 @@
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox8.TabIndex = 30;
             this.pictureBox8.TabStop = false;
+            // 
+            // ctrlPersonImage1
+            // 
+            this.ctrlPersonImage1.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
+            this.ctrlPersonImage1.BackColor = System.Drawing.Color.White;
+            this.ctrlPersonImage1.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.ctrlPersonImage1.Location = new System.Drawing.Point(744, 73);
+            this.ctrlPersonImage1.Name = "ctrlPersonImage1";
+            this.ctrlPersonImage1.Size = new System.Drawing.Size(183, 170);
+            this.ctrlPersonImage1.TabIndex = 29;
+            this.ctrlPersonImage1.TabStop = false;
             // 
             // pictureBox6
             // 

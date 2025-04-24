@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -17,30 +18,73 @@ namespace Inventory.People.Controls
     public partial class ctrlShowPersonInfo : clsBaseControl
     {
         clsPerson _Person;
-        
-        public string ErrorMessage = "Person ID is not exists!";
+
+        public uint? PersonID
+        {
+            get
+            {
+                return _Person?.ID;
+            }
+        }
+
+        public clsPerson Person
+        {
+            get
+            {
+                return _Person;
+            }
+        }
+
+        public string ErrorMessage { get; set; } = "Person ID is not exists!";
         public ctrlShowPersonInfo()
         {
             InitializeComponent();
             
         }
 
+        public class FindPersonEventArgs : EventArgs
+        {
+            uint? PersonID;
+
+            public FindPersonEventArgs(uint ? personID)
+            {
+                PersonID = personID;
+            }   
+        }
+
+        public event EventHandler<FindPersonEventArgs> FindPersonEventHandler;
+
+       
         
 
         public void FindPerson(uint PersonID)
         {
-            _Person = clsPerson.Find(PersonID);
-            bool  IsFound = _Person != null;
+            _FindPerson(() => { return clsPerson.Find(PersonID); });
+        }
+
+        public void FindPerson(string NationalNo)
+        {
+            _FindPerson(() => { return clsPerson.Find(NationalNo); } );
+        }
+
+        private void _FindPerson(Func<clsPerson> func)
+        {
+            _Person = func?.Invoke();
+            
+
+            bool IsFound = _Person != null;
             if (!IsFound)
             {
+                _LoadEmptyPerson();
                 MessageBox.Show(ErrorMessage, "Person not found", MessageBoxButtons.OK
                     , MessageBoxIcon.Error);
-                _LoadEmptyPerson();
+                
             }
             else
             {
                 _LoadControl();
             }
+            FindPersonEventHandler?.Invoke(this, new FindPersonEventArgs(_Person?.ID));
         }
 
         private void ctrlShowPersonInfo_Load(object sender, EventArgs e)

@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace Inventory.People
@@ -38,8 +39,15 @@ namespace Inventory.People
         
         public frmManagePeople()
         {
+            CreateAsync();
+        }
+
+        private async void CreateAsync()
+        {
+            Task<DataTable> task = clsPerson.List();
             InitializeComponent();
-            dtPeople = clsPerson.List();
+            _dtPeople = await task;
+            _LoadDGV();
             cbFilter.SelectedIndex = 0;
             cbGender.SelectedIndex = 0;
         }

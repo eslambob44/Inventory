@@ -208,7 +208,7 @@ namespace Data_Access_Layer
                             if (Reader.Read())
                             {
                                 IsFound = true;
-                                PersonID = (int)Reader["PersonID"];
+                                PersonID = (int)(long)Reader["PersonID"];
                                 FirstName = (string)Reader["FirstName"];
                                 SecondName = (Reader["SecondName"] == DBNull.Value) ? null : (string)Reader["SecondName"];
                                 ThirdName = (Reader["ThirdName"] == DBNull.Value) ? null : (string)Reader["ThirdName"];

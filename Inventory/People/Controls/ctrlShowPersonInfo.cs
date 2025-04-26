@@ -44,7 +44,7 @@ namespace Inventory.People.Controls
 
         public class FindPersonEventArgs : EventArgs
         {
-            uint? PersonID;
+            public uint? PersonID;
 
             public FindPersonEventArgs(uint ? personID)
             {

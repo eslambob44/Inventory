@@ -467,8 +467,10 @@
             // 
             // frmAddEditPerson
             // 
+            this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(905, 388);
             this.Controls.Add(this.ctrlPersonImage1);
             this.Controls.Add(this.panel1);

@@ -162,7 +162,12 @@ namespace Business_Layer
         /// 
         /// </summary>
         /// <returns>data table of all people in the database</returns>
-        static public Task<DataTable> List()
+        static public Task<DataTable> ListAsync()
+        {
+            return clsPersonData.ListAsync();
+        }
+
+        static public DataTable List()
         {
             return clsPersonData.List();
         }

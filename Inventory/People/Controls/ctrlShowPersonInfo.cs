@@ -111,11 +111,16 @@ namespace Inventory.People.Controls
             lblGendor.Text = _Person.Gender.ToString();
             lblDateOfBirth.Text = clsFormat.Format(_Person.DateOfBirth.Value);
             lblPhone.Text = _Person.Phone.ToString();
-            ctrlPersonImage1.SetImage(_Person.ImagePath, clsPerson.enGender.Male);
+            ctrlPersonImage1.SetImage(_Person.ImagePath, _Person.Gender.Value);
             pbGendor.Image = (_Person.Gender == clsPerson.enGender.Male) ?
                 Resources.Man_32 : Resources.Woman_32;
         }
 
-
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmAddEditPerson frm = new frmAddEditPerson(_Person.ID);
+            frm.PersonAddOrUpdateDelegate += FindPerson;
+            frm.ShowDialog();
+        }
     }
 }

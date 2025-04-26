@@ -41,11 +41,11 @@ namespace Inventory.People
             this.lblFilterBy = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.lblRecords = new System.Windows.Forms.Label();
+            this.lblRecords2 = new System.Windows.Forms.Label();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblRecords = new System.Windows.Forms.Label();
             this.btnAddPerson = new System.Windows.Forms.Button();
             this.cbGender = new System.Windows.Forms.ComboBox();
             this.txtFilter = new System.Windows.Forms.TextBox();
@@ -92,6 +92,7 @@ namespace Inventory.People
             this.showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
             this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(178, 38);
             this.showDetailsToolStripMenuItem.Text = "Show Details";
+            this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
@@ -104,6 +105,7 @@ namespace Inventory.People
             this.addNewPersonToolStripMenuItem.Name = "addNewPersonToolStripMenuItem";
             this.addNewPersonToolStripMenuItem.Size = new System.Drawing.Size(178, 38);
             this.addNewPersonToolStripMenuItem.Text = "Add New Person";
+            this.addNewPersonToolStripMenuItem.Click += new System.EventHandler(this.btnAddPerson_Click);
             // 
             // editToolStripMenuItem
             // 
@@ -111,6 +113,7 @@ namespace Inventory.People
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
             this.editToolStripMenuItem.Size = new System.Drawing.Size(178, 38);
             this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
             // deleteToolStripMenuItem
             // 
@@ -118,6 +121,7 @@ namespace Inventory.People
             this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
             this.deleteToolStripMenuItem.Size = new System.Drawing.Size(178, 38);
             this.deleteToolStripMenuItem.Text = "Delete";
+            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
             // 
             // lblFilterBy
             // 
@@ -151,15 +155,15 @@ namespace Inventory.People
             this.label1.TabIndex = 12;
             this.label1.Text = "Manage People";
             // 
-            // lblRecords
+            // lblRecords2
             // 
-            this.lblRecords.AutoSize = true;
-            this.lblRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecords.Location = new System.Drawing.Point(-101, 572);
-            this.lblRecords.Name = "lblRecords";
-            this.lblRecords.Size = new System.Drawing.Size(91, 20);
-            this.lblRecords.TabIndex = 11;
-            this.lblRecords.Text = "#Records:";
+            this.lblRecords2.AutoSize = true;
+            this.lblRecords2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRecords2.Location = new System.Drawing.Point(-101, 572);
+            this.lblRecords2.Name = "lblRecords2";
+            this.lblRecords2.Size = new System.Drawing.Size(91, 20);
+            this.lblRecords2.TabIndex = 11;
+            this.lblRecords2.Text = "#Records:";
             // 
             // cbFilter
             // 
@@ -204,15 +208,15 @@ namespace Inventory.People
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // label3
+            // lblRecords
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(20, 568);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 20);
-            this.label3.TabIndex = 17;
-            this.label3.Text = "#Records:";
+            this.lblRecords.AutoSize = true;
+            this.lblRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRecords.Location = new System.Drawing.Point(20, 568);
+            this.lblRecords.Name = "lblRecords";
+            this.lblRecords.Size = new System.Drawing.Size(91, 20);
+            this.lblRecords.TabIndex = 17;
+            this.lblRecords.Text = "#Records:";
             // 
             // btnAddPerson
             // 
@@ -224,6 +228,7 @@ namespace Inventory.People
             this.btnAddPerson.Size = new System.Drawing.Size(81, 39);
             this.btnAddPerson.TabIndex = 16;
             this.btnAddPerson.UseVisualStyleBackColor = true;
+            this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
             // 
             // cbGender
             // 
@@ -252,21 +257,22 @@ namespace Inventory.People
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(881, 622);
             this.Controls.Add(this.txtFilter);
             this.Controls.Add(this.cbGender);
             this.Controls.Add(this.cbFilter);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.lblRecords);
             this.Controls.Add(this.btnAddPerson);
             this.Controls.Add(this.dgvPeople);
             this.Controls.Add(this.lblFilterBy);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.lblRecords);
+            this.Controls.Add(this.lblRecords2);
             this.Name = "frmManagePeople";
-            this.Text = "frmManagePeople";
+            this.Text = "Manage People";
             ((System.ComponentModel.ISupportInitialize)(this.dgvPeople)).EndInit();
             this.cmsManagePeople.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -287,11 +293,11 @@ namespace Inventory.People
         private System.Windows.Forms.Label lblFilterBy;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label lblRecords;
+        private System.Windows.Forms.Label lblRecords2;
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblRecords;
         private System.Windows.Forms.Button btnAddPerson;
         private System.Windows.Forms.ComboBox cbGender;
         private System.Windows.Forms.TextBox txtFilter;

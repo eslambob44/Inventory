@@ -1388,4 +1388,7 @@
         hAXH3UcLyg4NMYQ1HVgY6yLtHrgXgaDWU/434n4UxQ8L9JR3oVrJ3gAAAABJRU5ErkJggg==
 </value>
   </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>25</value>
+  </metadata>
 </root>

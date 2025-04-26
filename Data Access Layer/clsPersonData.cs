@@ -230,7 +230,7 @@ namespace Data_Access_Layer
             return IsFound;
         }
 
-        async static public Task<DataTable> List()
+        async static public Task<DataTable> ListAsync()
         {
             DataTable dtPeople = new DataTable();
             try
@@ -260,6 +260,52 @@ namespace Data_Access_Layer
                         Connection.Open();
 
                         using ( SqlDataReader Reader = await Command.ExecuteReaderAsync())
+                        {
+                            if (Reader.HasRows)
+                            {
+                                dtPeople.Load(Reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                ErrorEvent?.Invoke(e);
+            }
+            return dtPeople;
+        }
+
+         static public DataTable List()
+        {
+            DataTable dtPeople = new DataTable();
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    string Query = @"Select PersonID as [Person ID] , NationalNo as[National Number] , [Full Name] = FirstName +
+                                (case
+                                	when SecondName is null then ''
+                                	else ' '+SecondName
+                                End)
+                                +
+                                (case
+                                	when ThirdName is null then ''
+                                	else ' '+ThirdName
+                                End)
+                                +' '+LastName
+                                ,DateOfBirth as [Date Of Birth],Phone,
+                                Gender = 
+                                case
+                                	when Gender = 0 then 'Male'
+                                	else 'Female'
+                                end
+                                From People";
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    {
+                        Connection.Open();
+
+                        using (SqlDataReader Reader =  Command.ExecuteReader())
                         {
                             if (Reader.HasRows)
                             {

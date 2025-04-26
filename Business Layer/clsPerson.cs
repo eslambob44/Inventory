@@ -253,5 +253,25 @@ namespace Business_Layer
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="PersonID"></param>
+        /// <returns>return if the person is exists</returns>
+        static public bool IsPersonExists(uint PersonID)
+        {
+            return clsPersonData.IsPersonExists(PersonID);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="NationalNumber"></param>
+        /// <returns>return if the person is exists</returns>
+        static public bool IsPersonExists(string NationalNumber)
+        {
+            return clsPersonData.IsPersonExists(NationalNumber);
+        }
+
     }
 }

@@ -275,5 +275,40 @@ namespace Data_Access_Layer
             }
             return dtPeople;
         }
+
+        static public bool IsPersonExists(uint PersonID)
+        {
+            bool IsExists = false;
+            using(SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string Query = @" Select 1 from People Where PersonID = @PersonID";
+                using(SqlCommand Command = new SqlCommand(Query , Connection))
+                {
+                    Command.Parameters.AddWithValue("@PersonID", PersonID);
+                    Connection.Open();
+                    object Result = Command.ExecuteScalar();
+                    IsExists = Result != null;
+                }
+            }
+            return IsExists;
+        }
+
+        static public bool IsPersonExists(string NationalNumber)
+        {
+            bool IsExists = false;
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string Query = @" Select 1 from People Where NationalNo = @NationalNo";
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
+                {
+                    Command.Parameters.AddWithValue("@NationalNo", NationalNumber);
+                    Connection.Open();
+                    object Result = Command.ExecuteScalar();
+                    IsExists = Result != null;
+                }
+            }
+            return IsExists;
+        }
+
     }
 }

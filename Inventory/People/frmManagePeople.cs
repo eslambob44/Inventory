@@ -46,11 +46,12 @@ namespace Inventory.People
         {
             Task<DataTable> task = clsPerson.ListAsync();
             InitializeComponent();
-            cbFilter.SelectedIndex = 0;
-            cbGender.SelectedIndex = 0;
+            
             _dtPeople = await task;
             _LoadDGV();
-            
+            cbFilter.SelectedIndex = 0;
+            cbGender.SelectedIndex = 0;
+
         }
 
         private void btnClose_Click(object sender, EventArgs e)

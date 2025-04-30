@@ -1,4 +1,5 @@
-﻿using Inventory.People;
+﻿using DVLD_PresentationLayer.Users;
+using Inventory.People;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,6 +23,12 @@ namespace Inventory
         {
             frmManagePeople frm = new frmManagePeople();
 
+            frm.Show();
+        }
+
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageUsers frm = new frmManageUsers();
             frm.Show();
         }
     }

@@ -46,7 +46,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Update (uint UserID , string UserName 
-             , uint PersonID , bool IsLocked)
+              , bool IsLocked)
         {
             bool IsUpdated = false;
             try
@@ -55,14 +55,12 @@ namespace Data_Access_Layer
                 {
                     string Query = @"UPDATE [dbo].[Users]
                               SET [UserName] = @UserName
-                                 ,[PersonID] = @PersonID
                                  ,[IsLocked] = @IsLocked
                             WHERE UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Command.Parameters.AddWithValue("@UserID", UserID);
                         Command.Parameters.AddWithValue("@UserName", UserName);
-                        Command.Parameters.AddWithValue("@PersonID", PersonID);
                         Command.Parameters.AddWithValue("@IsLocked", IsLocked);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();

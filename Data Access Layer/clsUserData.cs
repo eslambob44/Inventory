@@ -11,7 +11,7 @@ namespace Data_Access_Layer
     static public class clsUserData
     {
         static public event Action<Exception> ErrorEvent;
-        static public uint? Insert(string UserName , string Password , uint PersonID , bool IsLocked)
+        static public uint? Insert(string UserName , string Password , uint PersonID , bool IsActive)
         {
             uint? UserID = null;
             try
@@ -19,15 +19,15 @@ namespace Data_Access_Layer
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
                     string Query = @"INSERT INTO [dbo].[Users]
-                                       ([UserName],[Password],[PersonID],[IsLocked])
-                                 VALUES (@UserName,@Password,@PersonID,@IsLocked);
+                                       ([UserName],[Password],[PersonID],[IsActive])
+                                 VALUES (@UserName,@Password,@PersonID,@IsActive);
                                  Select SCOPE_IDENTITY();";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Command.Parameters.AddWithValue("@UserName", UserName);
                         Command.Parameters.AddWithValue("@Password", Password);
                         Command.Parameters.AddWithValue("@PersonID", PersonID);
-                        Command.Parameters.AddWithValue("@IsLocked", IsLocked);
+                        Command.Parameters.AddWithValue("@IsActive", IsActive);
 
                         Connection.Open();
                         object Result = Command.ExecuteScalar();
@@ -46,7 +46,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Update (uint UserID , string UserName 
-              , bool IsLocked)
+              , bool IsActive)
         {
             bool IsUpdated = false;
             try
@@ -55,13 +55,13 @@ namespace Data_Access_Layer
                 {
                     string Query = @"UPDATE [dbo].[Users]
                               SET [UserName] = @UserName
-                                 ,[IsLocked] = @IsLocked
+                                 ,[IsActive] = @IsActive
                             WHERE UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Command.Parameters.AddWithValue("@UserID", UserID);
                         Command.Parameters.AddWithValue("@UserName", UserName);
-                        Command.Parameters.AddWithValue("@IsLocked", IsLocked);
+                        Command.Parameters.AddWithValue("@IsActive", IsActive);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
                         IsUpdated = RowsAffected > 0;
@@ -100,7 +100,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Find(uint UserID , ref string UserName
-            , ref uint? PersonID , ref bool? IsLocked)
+            , ref uint? PersonID , ref bool? IsActive)
         {
             bool IsFound = false;
             try
@@ -119,7 +119,7 @@ namespace Data_Access_Layer
                                 IsFound = true;
                                 UserName = Reader["UserName"].ToString();
                                 PersonID = (uint)(long)Reader["PersonID"];
-                                IsLocked = (bool)Reader["IsLocked"];
+                                IsActive = (bool)Reader["IsActive"];
                             }
                         }
                     }
@@ -133,7 +133,7 @@ namespace Data_Access_Layer
         }
 
         static public bool Find(  string UserName,  string Password,ref uint? UserID
-            , ref uint? PersonID , ref bool? IsLocked)
+            , ref uint? PersonID , ref bool? IsActive)
         {
             bool IsFound = false;
             try
@@ -154,7 +154,7 @@ namespace Data_Access_Layer
                                 IsFound = true;
                                 UserID = (uint)(long)Reader["UserID"];
                                 PersonID = (uint)(long)Reader["PersonID"];
-                                IsLocked = (bool)Reader["IsLocked"];
+                                IsActive = (bool)Reader["IsActive"];
                             }
                         }
                     }
@@ -207,9 +207,20 @@ namespace Data_Access_Layer
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select UserID as [User ID] ,
-                                FullName as [Full Name] , UserName as [User Name] 
-                                , IsLocked as [Is Locked]";
+                    string Query = @"Select UserID as [User ID],People.PersonID as [Person ID] ,
+                                [Full Name] = FirstName +
+                                (case
+                                	when SecondName is null then ''
+                                	else ' '+SecondName
+                                End)
+                                +
+                                (case
+                                	when ThirdName is null then ''
+                                	else ' '+ThirdName
+                                End)
+                                +' '+LastName, UserName as [User Name] 
+                                , IsActive as [Is Active] From Users
+                                 inner join People on (Users.PersonID = People.PersonID)";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Connection.Open();
@@ -233,9 +244,20 @@ namespace Data_Access_Layer
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select UserID as [User ID] ,
-                                FullName as [Full Name] , UserName as [User Name] 
-                                , IsLocked as [Is Locked]";
+                    string Query = @"Select UserID as [User ID],People.PersonID as [Person ID] ,
+                                [Full Name] = FirstName +
+                                (case
+                                	when SecondName is null then ''
+                                	else ' '+SecondName
+                                End)
+                                +
+                                (case
+                                	when ThirdName is null then ''
+                                	else ' '+ThirdName
+                                End)
+                                +' '+LastName, UserName as [User Name] 
+                                , IsActive as [Is Active] From Users
+                                 inner join People on (Users.PersonID = People.PersonID)";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Connection.Open();
@@ -284,14 +306,14 @@ namespace Data_Access_Layer
 
         }
 
-        static public bool IsLocked(uint UserID)
+        static public bool IsActive(uint UserID)
         {
             bool IsUserLocked = false;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select IsLocked 
+                    string Query = @"Select IsActive 
                                     Where UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
@@ -311,7 +333,7 @@ namespace Data_Access_Layer
             return IsUserLocked;
         }
 
-        static public bool UpdateLockInto(uint UserID , bool IsLocked)
+        static public bool UpdateLockInto(uint UserID , bool IsActive)
         {
             bool IsPasswordChanged = false;
             try
@@ -320,14 +342,14 @@ namespace Data_Access_Layer
                 {
                     string Query = @"UPDATE [dbo].[Users]
                               SET 
-                                 [IsLocked] = @IsLocked
+                                 [IsActive] = @IsActive
                             WHERE UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
                         Command.Parameters.AddWithValue("@UserID", UserID);
 
                         
-                        Command.Parameters.AddWithValue("@IsLocked", IsLocked);
+                        Command.Parameters.AddWithValue("@IsActive", IsActive);
 
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();

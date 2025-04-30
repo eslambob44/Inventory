@@ -58,6 +58,7 @@ namespace DVLD_BusinessLayer
         static clsUser()
         {
             clsUserData.ErrorEvent += clsLogger.Log;
+            clsLogger.SourceName = "Inventory";
         }
 
         private clsUser(uint UserID, uint PersonID, string UserName, bool IsActive)
@@ -178,7 +179,7 @@ namespace DVLD_BusinessLayer
         /// <returns></returns>
         static public bool IsUserActive(uint UserId)
         {
-            return !clsUserData.IsLocked(UserId);
+            return clsUserData.IsActive(UserId);
         }
         /// <summary>
         /// Find if the current user is active or not

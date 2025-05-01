@@ -125,6 +125,12 @@ namespace Inventory.Login
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            else if(!clsGlobal.CurrentUser.IsActive.Value)
+            {
+                MessageBox.Show("User is not active , Please contact your admin", "Login failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             if (chkRemember.Checked) RememberUser();
             else ForgetUser();

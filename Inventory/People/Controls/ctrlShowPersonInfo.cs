@@ -75,7 +75,7 @@ namespace Inventory.People.Controls
             bool IsFound = _Person != null;
             if (!IsFound)
             {
-                _LoadEmptyPerson();
+                LoadEmptyPerson();
                 MessageBox.Show(ErrorMessage, "Person not found", MessageBoxButtons.OK
                     , MessageBoxIcon.Error);
                 
@@ -92,7 +92,7 @@ namespace Inventory.People.Controls
             
         }
 
-        void _LoadEmptyPerson()
+        public void LoadEmptyPerson()
         {
             lblPersonID.Text = "??";
             lblFullName.Text = "??";

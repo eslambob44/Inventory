@@ -110,7 +110,7 @@ namespace Data_Access_Layer
                     string Query = @"Select * From Users Where UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
                         Connection.Open();
                         using (SqlDataReader Reader = Command.ExecuteReader())
                         {

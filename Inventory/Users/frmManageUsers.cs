@@ -1,5 +1,8 @@
 ﻿using DVLD_BusinessLayer;
 using Inventory;
+using Inventory.People;
+using Inventory.Users;
+using Inventory.Util;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -63,12 +66,12 @@ namespace DVLD_PresentationLayer.Users
             this.Close();
         }
 
-        //private void btnAddUser_Click(object sender, EventArgs e)
-        //{
-        //    frmAddEditUser frm = new frmAddEditUser(-1);
-        //    frm.ShowDialog();
-        //    dtUsers = clsUser.ListUsers();
-        //}
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            frmAddEditUser frm = new frmAddEditUser();
+            frm.ShowDialog();
+            dtUsers = clsUser.ListUsers();
+        }
 
         uint? GetUserIDFromDGV()
         {
@@ -77,27 +80,33 @@ namespace DVLD_PresentationLayer.Users
             else return null;
         }
 
-        //private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
-        //{
-        //    frmAddEditUser frm = new frmAddEditUser(-1);
-        //    frm.ShowDialog();
-        //    dtUsers = clsUser.ListUsers();
-        //}
+        private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditUser frm = new frmAddEditUser();
+            frm.ShowDialog();
+            dtUsers = clsUser.ListUsers();
+        }
 
-        //private void editToolStripMenuItem_Click(object sender, EventArgs e)
-        //{
-        //    int UserID = GetUserIDFromDGV();
-        //    if (UserID != -1)
-        //    {
-        //        frmAddEditUser frm = new frmAddEditUser(UserID);
-        //        frm.ShowDialog();
-        //        dtUsers = clsUser.ListUsers();
-        //    }
-        //}
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint? UserID = GetUserIDFromDGV();
+            if (UserID .HasValue)
+            {
+                frmAddEditUser frm = new frmAddEditUser(UserID.Value);
+                frm.ShowDialog();
+                dtUsers = clsUser.ListUsers();
+            }
+        }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             uint? UserID = GetUserIDFromDGV();
+            if(UserID.Value == clsGlobal.CurrentUser.UserID)
+            {
+                MessageBox.Show("Cannot delete the current user" , "" ,
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             if (UserID != null)
             {
                 
@@ -118,25 +127,25 @@ namespace DVLD_PresentationLayer.Users
             }
         }
 
-        //private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
-        //{
-        //    int UserID = GetUserIDFromDGV();
-        //    if (UserID != -1)
-        //    {
-        //        frmUserInfo frm = new frmUserInfo(UserID);
-        //        frm.ShowDialog();
-        //    }
-        //}
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint? UserID = GetUserIDFromDGV();
+            if (UserID .HasValue)
+            {
+                frmUserInfo frm = new frmUserInfo(UserID.Value);
+                frm.ShowDialog();
+            }
+        }
 
-        //private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
-        //{
-        //    int UserID = GetUserIDFromDGV();
-        //    if (UserID != -1)
-        //    {
-        //        frmChangePassword frm = new frmChangePassword(UserID);
-        //        frm.ShowDialog();
-        //    }
-        //}
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint? UserID = GetUserIDFromDGV();
+            if (UserID.HasValue)
+            {
+                frmChangeUserPassword frm = new frmChangeUserPassword(UserID.Value);
+                frm.ShowDialog();
+            }
+        }
         void _ShowFilterControl()
         {
             if (_Filter == enFilter.IsActive)

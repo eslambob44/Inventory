@@ -1,5 +1,6 @@
 ﻿using DVLD_PresentationLayer.Users;
 using Inventory.People;
+using Inventory.Users;
 using Inventory.Util;
 using System;
 using System.Collections.Generic;
@@ -36,6 +37,23 @@ namespace Inventory
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
             clsGlobal.CurrentUser = null;
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmUserInfo frm = new frmUserInfo(clsGlobal.CurrentUser.UserID.Value);
+            frm.Show();
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangeUserPassword frm = new frmChangeUserPassword(clsGlobal.CurrentUser.UserID.Value);
+            frm.Show();
         }
     }
 }

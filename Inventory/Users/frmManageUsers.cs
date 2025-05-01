@@ -107,7 +107,7 @@ namespace DVLD_PresentationLayer.Users
                     if (clsUser.DeleteUser(UserID.Value))
                     {
                         dtUsers = clsUser.ListUsers();
-                        MessageBox.Show("_User Deleted Successfully");
+                        MessageBox.Show("User Deleted Successfully");
                     }
                     else
                     {

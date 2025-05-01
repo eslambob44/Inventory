@@ -18,15 +18,17 @@ namespace Inventory.Users
             InitializeComponent();
         }
 
-        public clsUser _User;
+        public clsUser User { get; private set; }
 
         uint? _UserID = null;
         public uint? UserID { get { return _UserID; } }
+
+
         public string ErrorMessage { get; set; } = "Cannot find user with this id";
         public void Find(uint UserID)
         {
-            _User = clsUser.Find(UserID);
-            if (_User == null)
+            User = clsUser.Find(UserID);
+            if (User == null)
             {
                 MessageBox.Show(ErrorMessage, "", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 LoadEmptyForm();
@@ -43,9 +45,9 @@ namespace Inventory.Users
         void _LoadForm()
         {
             lblUserID.Text = _UserID.ToString();
-            lblUserName.Text = _User.UserName;
-            lblIsActive.Text = (_User.IsActive.Value) ? "Yes" : "No";
-            ctrlShowPersonInfo1.FindPerson(_User.PersonID.Value);
+            lblUserName.Text = User.UserName;
+            lblIsActive.Text = (User.IsActive.Value) ? "Yes" : "No";
+            ctrlShowPersonInfo1.FindPerson(User.PersonID.Value);
         }
 
         public void LoadEmptyForm()

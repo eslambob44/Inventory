@@ -1,5 +1,6 @@
 ﻿using DVLD_PresentationLayer.Users;
 using Inventory.People;
+using Inventory.Util;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -30,6 +31,11 @@ namespace Inventory
         {
             frmManageUsers frm = new frmManageUsers();
             frm.Show();
+        }
+
+        private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            clsGlobal.CurrentUser = null;
         }
     }
 }

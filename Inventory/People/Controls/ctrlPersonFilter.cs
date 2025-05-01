@@ -26,7 +26,7 @@ namespace Inventory.People.Controls
             txtFind.Clear();
         }
 
-        uint? PersonID
+        public uint? PersonID
         {
             get
             {
@@ -34,7 +34,7 @@ namespace Inventory.People.Controls
             }
         }
 
-        clsPerson Person
+        public clsPerson Person
         {
             get
             {
@@ -54,6 +54,27 @@ namespace Inventory.People.Controls
 
             if (e.KeyChar == 13)
                 btnFind.PerformClick();
+        }
+
+        public bool FilterEnabled
+        {
+            get
+            {
+                return cbFind.Enabled;
+            }
+            set
+            {
+                cbFind.Enabled = value;
+                txtFind.Enabled = value;
+                btnFind.Enabled = value;
+            }
+        }
+
+        public void FindPerson(uint PersonID)
+        {
+            cbFind.SelectedIndex = (int)enFindBy.PersonID;
+            txtFind.Text = PersonID.ToString();
+            btnFind.PerformClick();
         }
 
         public event EventHandler<ctrlShowPersonInfo.FindPersonEventArgs> FindPersonEventHandler;
@@ -84,6 +105,13 @@ namespace Inventory.People.Controls
         private void clsPersonFilter_Load(object sender, EventArgs e)
         {
             cbFind.SelectedIndex = 0;
+        }
+
+        private void btnAddPerson_Click(object sender, EventArgs e)
+        {
+            frmAddEditPerson frm = new frmAddEditPerson();
+            frm.PersonAddOrUpdateDelegate += FindPerson;
+            frm.ShowDialog();
         }
     }
 }

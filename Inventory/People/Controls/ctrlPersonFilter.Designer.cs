@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlPersonFilter));
             this.ctrlShowPersonInfo1 = new Inventory.People.Controls.ctrlShowPersonInfo();
             this.label1 = new System.Windows.Forms.Label();
             this.cbFind = new System.Windows.Forms.ComboBox();
             this.txtFind = new System.Windows.Forms.TextBox();
             this.btnFind = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnAddPerson = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -64,7 +66,7 @@
             this.cbFind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbFind.FormattingEnabled = true;
             this.cbFind.Items.AddRange(new object[] {
-            "National No,",
+            "National No",
             "Person ID"});
             this.cbFind.Location = new System.Drawing.Point(115, 32);
             this.cbFind.Name = "cbFind";
@@ -94,6 +96,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.btnAddPerson);
             this.groupBox1.Controls.Add(this.ctrlShowPersonInfo1);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.cbFind);
@@ -106,6 +109,18 @@
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Filter Person";
+            // 
+            // btnAddPerson
+            // 
+            this.btnAddPerson.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddPerson.Image = ((System.Drawing.Image)(resources.GetObject("btnAddPerson.Image")));
+            this.btnAddPerson.Location = new System.Drawing.Point(532, 31);
+            this.btnAddPerson.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnAddPerson.Name = "btnAddPerson";
+            this.btnAddPerson.Size = new System.Drawing.Size(51, 30);
+            this.btnAddPerson.TabIndex = 17;
+            this.btnAddPerson.UseVisualStyleBackColor = true;
+            this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
             // 
             // ctrlPersonFilter
             // 
@@ -128,5 +143,6 @@
         private System.Windows.Forms.Label label1;
         private ctrlShowPersonInfo ctrlShowPersonInfo1;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.Button btnAddPerson;
     }
 }

@@ -26,7 +26,7 @@ namespace Data_Access_Layer
                     {
                         Command.Parameters.AddWithValue("@UserName", UserName);
                         Command.Parameters.AddWithValue("@Password", Password);
-                        Command.Parameters.AddWithValue("@PersonID", PersonID);
+                        Command.Parameters.AddWithValue("@PersonID", (long)PersonID);
                         Command.Parameters.AddWithValue("@IsActive", IsActive);
 
                         Connection.Open();
@@ -59,7 +59,7 @@ namespace Data_Access_Layer
                             WHERE UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
                         Command.Parameters.AddWithValue("@UserName", UserName);
                         Command.Parameters.AddWithValue("@IsActive", IsActive);
                         Connection.Open();
@@ -85,7 +85,7 @@ namespace Data_Access_Layer
                     string Query = @"Delete From Users Where UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
 
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
@@ -290,7 +290,7 @@ namespace Data_Access_Layer
                             WHERE UserID = @UserID and Password = @OldPassword";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
 
                         Command.Parameters.AddWithValue("@NewPassword", NewPassword);
                         Command.Parameters.AddWithValue("@OldPassword", OldPassword);
@@ -317,7 +317,7 @@ namespace Data_Access_Layer
                                     Where UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
                         Connection.Open();
                         object Result = Command.ExecuteScalar();
                         if (Result != null && bool.TryParse(Result.ToString() , out bool Temp))
@@ -333,6 +333,34 @@ namespace Data_Access_Layer
             return IsUserLocked;
         }
 
+        static public bool IsCorrectPassword(uint UserID , string Password)
+        {
+            bool IsPasswordCorrect = false;
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    string Query = @"Select 1 From Users
+                                    Where UserID = @UserID and Password = @Password";
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    {
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
+                        Command.Parameters.AddWithValue("@Password", Password);
+                        Connection.Open();
+                        object Result = Command.ExecuteScalar();
+                        if (Result != null )
+                        {
+                            IsPasswordCorrect = true;
+                        }
+                    }
+                }
+
+
+            }
+            catch (Exception ex) { ErrorEvent?.Invoke(ex); }
+            return IsPasswordCorrect;
+        }
+
         static public bool UpdateLockInto(uint UserID , bool IsActive)
         {
             bool IsPasswordChanged = false;
@@ -346,7 +374,7 @@ namespace Data_Access_Layer
                             WHERE UserID = @UserID";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@UserID", UserID);
+                        Command.Parameters.AddWithValue("@UserID", (long)UserID);
 
                         
                         Command.Parameters.AddWithValue("@IsActive", IsActive);

@@ -245,6 +245,12 @@ namespace DVLD_BusinessLayer
             return clsUserData.IsUserExists(UserName);
         }
 
+        public bool IsCorrectPassword(string Password)
+        {
+            Password = clsCryptography.Hash(Password);
+            return clsUserData.IsCorrectPassword(_UserID.Value, Password);
+        }
+
 
     }
 }

@@ -219,5 +219,14 @@ namespace Inventory.People
         {
             ctrlPersonImage1.SetImage("", _Gender);
         }
+
+        private void txtFirstName_Leave(object sender, EventArgs e)
+        {
+            TextBox txt = sender as TextBox;
+            if(!string.IsNullOrEmpty(txt.Text))
+            {
+                txt.Text = Char.ToUpper(txt.Text[0]) + txt.Text.Substring(1);
+            }
+        }
     }
 }

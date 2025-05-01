@@ -366,6 +366,7 @@
             this.txtThirdName.Name = "txtThirdName";
             this.txtThirdName.Size = new System.Drawing.Size(150, 22);
             this.txtThirdName.TabIndex = 2;
+            this.txtThirdName.Leave += new System.EventHandler(this.txtFirstName_Leave);
             // 
             // txtLastName
             // 
@@ -374,6 +375,7 @@
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(150, 22);
             this.txtLastName.TabIndex = 3;
+            this.txtLastName.Leave += new System.EventHandler(this.txtFirstName_Leave);
             this.txtLastName.Validating += new System.ComponentModel.CancelEventHandler(this.txtEmpty_Validating);
             // 
             // txtSecondName
@@ -383,6 +385,7 @@
             this.txtSecondName.Name = "txtSecondName";
             this.txtSecondName.Size = new System.Drawing.Size(150, 22);
             this.txtSecondName.TabIndex = 1;
+            this.txtSecondName.Leave += new System.EventHandler(this.txtFirstName_Leave);
             // 
             // txtFirstName
             // 
@@ -391,6 +394,7 @@
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(150, 22);
             this.txtFirstName.TabIndex = 0;
+            this.txtFirstName.Leave += new System.EventHandler(this.txtFirstName_Leave);
             this.txtFirstName.Validating += new System.ComponentModel.CancelEventHandler(this.txtEmpty_Validating);
             // 
             // pictureBox3

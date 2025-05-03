@@ -13,7 +13,7 @@ namespace Business_Layer
         enum enMode { AddNew , Update}
 
         enMode _Mode;
-        public uint CategoryID { get; set; }
+        public ushort CategoryID { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
 
@@ -25,7 +25,7 @@ namespace Business_Layer
             _Mode = enMode.AddNew;
         }
 
-        private clsCategory( uint categoryID, string name, string description)
+        private clsCategory( ushort categoryID, string name, string description)
         {
             _Mode = enMode.Update;
             CategoryID = categoryID;
@@ -37,7 +37,7 @@ namespace Business_Layer
         /// </summary>
         /// <param name="CategoryID"></param>
         /// <returns></returns>
-        static public clsCategory Find(uint CategoryID)
+        static public clsCategory Find(ushort CategoryID)
         {
             string Name , Description ;
             Name = Description = null;
@@ -55,7 +55,7 @@ namespace Business_Layer
         static public clsCategory Find(string CategoryName)
         {
             string  Description = null;
-            uint CategoryID = 0;    
+            ushort CategoryID = 0;    
             if (clsCategoryData.Find(CategoryName, ref CategoryID, ref Description))
             {
                 return new clsCategory(CategoryID, CategoryName, Description);
@@ -77,7 +77,7 @@ namespace Business_Layer
         /// </summary>
         /// <param name="CategoryName"></param>
         /// <returns>if the deletion process is succeeded</returns>
-        static public bool Delete(uint CategoryID)
+        static public bool Delete(ushort CategoryID)
         {
             return clsCategoryData.Delete(CategoryID);
         }
@@ -106,7 +106,7 @@ namespace Business_Layer
 
         private bool _AddNew()
         {
-            uint? ID = clsCategoryData.Insert(Name, Description);
+            ushort? ID = clsCategoryData.Insert(Name, Description);
             if(ID.HasValue)
             {
                 this.CategoryID = ID.Value;

@@ -12,9 +12,9 @@ namespace Data_Access_Layer
     {
 
         static public event Action<Exception> OnErrorOccur;
-        static public uint? Insert(string CategoryName , string CategoryDescription)
+        static public ushort? Insert(string CategoryName , string CategoryDescription)
         {
-            uint? CategoryID = null;
+            ushort? CategoryID = null;
             try 
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
@@ -33,7 +33,7 @@ namespace Data_Access_Layer
                         
                         Connection.Open();
                         object Result = Command.ExecuteScalar();
-                        if (Result != null && uint.TryParse(Result.ToString(), out uint Temp))
+                        if (Result != null && ushort.TryParse(Result.ToString(), out ushort Temp))
                         {
                             CategoryID = Temp;
                         }
@@ -47,7 +47,7 @@ namespace Data_Access_Layer
             return CategoryID;
         }
 
-        static public bool Update(uint CategoryID , string CategoryName, string CategoryDescription)
+        static public bool Update(ushort CategoryID , string CategoryName, string CategoryDescription)
         {
             bool IsUpdated = false;
             try
@@ -60,7 +60,7 @@ namespace Data_Access_Layer
                                     Where CategoryID = @CategoryID;";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID", (long)CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
                         Command.Parameters.AddWithValue("@CategoryName", CategoryName);
 
                         if (string.IsNullOrEmpty(CategoryDescription))
@@ -80,7 +80,7 @@ namespace Data_Access_Layer
             return IsUpdated;
         }
 
-        static public bool Delete(uint CategoryID)
+        static public bool Delete(ushort CategoryID)
         {
             bool IsDeleted = false;
             try
@@ -91,7 +91,7 @@ namespace Data_Access_Layer
                                     Where CategoryID = @CategoryID;";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID", (long)CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
                         IsDeleted = RowsAffected > 0;
@@ -130,7 +130,7 @@ namespace Data_Access_Layer
             return IsDeleted;
         }
 
-        static public bool Find(uint CategoryID , ref string CategoryName 
+        static public bool Find(ushort CategoryID , ref string CategoryName 
             , ref string CategoryDescription)
         {
             bool IsFound = false;
@@ -141,7 +141,7 @@ namespace Data_Access_Layer
                     string Query = @"Select * From Categories Where CategoryID = @CategoryID";
                     using(SqlCommand Command = new SqlCommand(Query,Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID" , (long)CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID" , CategoryID);
                         Connection.Open();
                         using(SqlDataReader Reader = Command.ExecuteReader())
                         {
@@ -162,7 +162,7 @@ namespace Data_Access_Layer
             return IsFound;
         }
 
-        static public bool Find( string CategoryName , ref uint CategoryID
+        static public bool Find( string CategoryName , ref ushort CategoryID
             , ref string CategoryDescription)
         {
             bool IsFound = false;
@@ -180,7 +180,7 @@ namespace Data_Access_Layer
                             if (Reader.Read())
                             {
                                 IsFound = true;
-                                CategoryID = (uint)(long)Reader["CategoryID"];
+                                CategoryID = (ushort)Reader["CategoryID"];
                                 CategoryDescription = (Reader["Description"] == DBNull.Value) ?
                                     null : (string)Reader["Description"];
                             }
@@ -198,22 +198,27 @@ namespace Data_Access_Layer
         static public DataTable List()
         {
             DataTable dtCategories = new DataTable();
-            using(SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            try
             {
-                string Query = @"Select CategoryID as [Category ID] 
-                                 , CategoryName as [Category] From Categories";
-                using(SqlCommand Command = new SqlCommand(Query, Connection))
+                
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    Connection.Open();
-                    using(SqlDataReader Reader = Command.ExecuteReader())
+                    string Query = @"Select CategoryID as [Category ID] 
+                                 , CategoryName as [Category] From Categories";
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        if(Reader.HasRows)
+                        Connection.Open();
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            dtCategories.Load(Reader);
+                            if (Reader.HasRows)
+                            {
+                                dtCategories.Load(Reader);
+                            }
                         }
                     }
                 }
             }
+            catch (Exception ex){ OnErrorOccur?.Invoke(ex); }
             return dtCategories;
         }
 

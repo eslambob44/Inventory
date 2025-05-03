@@ -1,4 +1,5 @@
 ﻿using DVLD_PresentationLayer.Users;
+using Inventory.Categories;
 using Inventory.People;
 using Inventory.Users;
 using Inventory.Util;
@@ -53,6 +54,12 @@ namespace Inventory
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmChangeUserPassword frm = new frmChangeUserPassword(clsGlobal.CurrentUser.UserID.Value);
+            frm.Show();
+        }
+
+        private void manageCategoriesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageCategories frm = new frmManageCategories();    
             frm.Show();
         }
     }

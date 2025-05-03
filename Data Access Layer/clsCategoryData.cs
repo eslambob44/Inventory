@@ -27,9 +27,9 @@ namespace Data_Access_Layer
                         Command.Parameters.AddWithValue("@CategoryName", CategoryName);
 
                         if(string.IsNullOrEmpty(CategoryDescription))
-                            Command.Parameters.AddWithValue("@CategoryDescription", CategoryDescription);
-                        else
                             Command.Parameters.AddWithValue("@CategoryDescription", DBNull.Value);
+                        else
+                            Command.Parameters.AddWithValue("@CategoryDescription", CategoryDescription);
                         
                         Connection.Open();
                         object Result = Command.ExecuteScalar();
@@ -60,13 +60,13 @@ namespace Data_Access_Layer
                                     Where CategoryID = @CategoryID;";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID", (short)CategoryID);
                         Command.Parameters.AddWithValue("@CategoryName", CategoryName);
 
                         if (string.IsNullOrEmpty(CategoryDescription))
-                            Command.Parameters.AddWithValue("@Description", CategoryDescription);
-                        else
                             Command.Parameters.AddWithValue("@Description", DBNull.Value);
+                        else
+                            Command.Parameters.AddWithValue("@Description", CategoryDescription);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
                         IsUpdated = RowsAffected > 0;
@@ -91,7 +91,7 @@ namespace Data_Access_Layer
                                     Where CategoryID = @CategoryID;";
                     using (SqlCommand Command = new SqlCommand(Query, Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID", (short)CategoryID);
                         Connection.Open();
                         int RowsAffected = Command.ExecuteNonQuery();
                         IsDeleted = RowsAffected > 0;
@@ -141,7 +141,7 @@ namespace Data_Access_Layer
                     string Query = @"Select * From Categories Where CategoryID = @CategoryID";
                     using(SqlCommand Command = new SqlCommand(Query,Connection))
                     {
-                        Command.Parameters.AddWithValue("@CategoryID" , CategoryID);
+                        Command.Parameters.AddWithValue("@CategoryID" , (short)CategoryID);
                         Connection.Open();
                         using(SqlDataReader Reader = Command.ExecuteReader())
                         {
@@ -180,7 +180,7 @@ namespace Data_Access_Layer
                             if (Reader.Read())
                             {
                                 IsFound = true;
-                                CategoryID = (ushort)Reader["CategoryID"];
+                                CategoryID = (ushort)(short)Reader["CategoryID"];
                                 CategoryDescription = (Reader["Description"] == DBNull.Value) ?
                                     null : (string)Reader["Description"];
                             }

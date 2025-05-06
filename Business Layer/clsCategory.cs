@@ -1,6 +1,7 @@
 ﻿using Data_Access_Layer;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -85,7 +86,7 @@ namespace Business_Layer
         static clsCategory()
         {
             clsCategoryData.OnErrorOccur += clsLogger.Log;
-            clsLogger.SourceName = "Inventory";
+            clsLogger.SourceName = clsLogger.SourceName = ConfigurationManager.AppSettings["SourceName"];
         }
         /// <summary>
         /// list categories

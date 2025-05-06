@@ -1,6 +1,7 @@
 ﻿using Data_Access_Layer;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.IO;
 using System.Linq;
@@ -59,8 +60,8 @@ namespace Business_Layer
         
         static clsPerson()
         {
-            
-            clsLogger.SourceName = "Inventory";
+
+            clsLogger.SourceName = ConfigurationManager.AppSettings["SourceName"];
             clsPersonData.ErrorEvent += clsLogger.Log;
         }
         

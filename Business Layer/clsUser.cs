@@ -3,6 +3,7 @@ using Business_Layer;
 using Data_Access_Layer;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Security.Cryptography;
@@ -58,7 +59,7 @@ namespace DVLD_BusinessLayer
         static clsUser()
         {
             clsUserData.ErrorEvent += clsLogger.Log;
-            clsLogger.SourceName = "Inventory";
+            clsLogger.SourceName = ConfigurationManager.AppSettings["SourceName"];
         }
 
         private clsUser(uint UserID, uint PersonID, string UserName, bool IsActive)

@@ -1,5 +1,6 @@
 ﻿using Business_Layer;
 using Inventory.Login;
+using Inventory.Suppliers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,7 @@ namespace Inventory
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmLogin());
+            Application.Run(new frmManageSuppliers());
         }
     }
 }

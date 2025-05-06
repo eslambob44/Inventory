@@ -17,6 +17,12 @@ namespace Inventory
 
     }
 
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+    public class NoneAttribute : Attribute
+    {
+
+    }
+
     [AttributeUsage(AttributeTargets.Field , AllowMultiple = false)]
     public class MultipleChoicesAttribute : Attribute
     {
@@ -74,6 +80,10 @@ namespace Inventory
             FieldInfo Field = ENUM.GetType().GetField(ENUM.ToString());
             string Filter = null;
             if (Field.GetValue(ENUM).ToString() == "None") return "";
+            if(Field.GetCustomAttribute(typeof(NoneAttribute), false) != null )
+            {
+                return "";
+            }
             if(Field.GetCustomAttribute(typeof(IntFilterAttribute) , false)!=null)
             {
                 Filter = $"Convert([{ColumnName}] , 'System.String') = '{Value}'";

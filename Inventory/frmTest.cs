@@ -20,7 +20,7 @@ namespace Inventory
 
         private void frmTest_Load(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = clsPerson.List();
+            
         }
     }
 }

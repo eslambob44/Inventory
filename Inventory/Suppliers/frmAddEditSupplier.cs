@@ -139,6 +139,8 @@ namespace Inventory.Suppliers
             }
         }
 
+        public Action<uint> onSupplierChange;
+
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
@@ -159,6 +161,7 @@ namespace Inventory.Suppliers
                 _LoadUpdatedFormTitle();
                 lblSupplierID.Text = Supplier.SupplierID.ToString();
                 _Mode = enMode.Update;
+                onSupplierChange?.Invoke(Supplier.SupplierID);
                 
             }
             else

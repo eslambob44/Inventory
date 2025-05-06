@@ -91,6 +91,12 @@
     <Compile Include="Suppliers\Controls\ctrlShowSupplierInfo.Designer.cs">
       <DependentUpon>ctrlShowSupplierInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Suppliers\Controls\ctrlSupplierFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Suppliers\Controls\ctrlSupplierFilter.Designer.cs">
+      <DependentUpon>ctrlSupplierFilter.cs</DependentUpon>
+    </Compile>
     <Compile Include="Suppliers\frmAddEditSupplier.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -199,6 +205,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\Controls\ctrlShowSupplierInfo.resx">
       <DependentUpon>ctrlShowSupplierInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Suppliers\Controls\ctrlSupplierFilter.resx">
+      <DependentUpon>ctrlSupplierFilter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\frmAddEditSupplier.resx">
       <DependentUpon>frmAddEditSupplier.cs</DependentUpon>

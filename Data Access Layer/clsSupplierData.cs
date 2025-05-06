@@ -20,7 +20,7 @@ namespace Data_Access_Layer
                 {
                     string Query = @"Insert Into Suppliers 
                                 Values(@SupplierName , @CreatedUserID , @Email);
-                                Insert Into SCOPE_IDENTITY();";
+                                Select SCOPE_IDENTITY();";
                     using (SqlCommand command = new SqlCommand(Query, Connection))
                     {
                         command.Parameters.AddWithValue("@SupplierName", SupplierName);
@@ -229,6 +229,31 @@ namespace Data_Access_Layer
             return dtSuppliers;
         }
 
+        static public bool IsUsedEmail(string Email)
+        {
+            bool IsFound = false;
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    string Query = @"Select 1 From Suppliers 
+                                    Where Email = @Email";
+                    using (SqlCommand command = new SqlCommand(Query, Connection))
+                    {
+                        command.Parameters.AddWithValue("@Email", Email);
+                        Connection.Open();
+                        object Result = command.ExecuteScalar();
+                        IsFound = Result != null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return IsFound;
+        }
+
         static public bool IsSupplierExists(string SupplierName)
         {
             bool IsFound = false;
@@ -236,7 +261,7 @@ namespace Data_Access_Layer
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select * From Suppliers 
+                    string Query = @"Select 1 From Suppliers 
                                     Where SupplierName = @SupplierName";
                     using (SqlCommand command = new SqlCommand(Query, Connection))
                     {

@@ -81,6 +81,11 @@ namespace Business_Layer
             return clsSupplierData.IsSupplierExists(SupplierName);
         }
 
+        static public bool IsUsedEmail(string Email)
+        {
+            return clsSupplierData.IsUsedEmail(Email);
+        }
+
 
         static clsSupplier()
         {
@@ -103,7 +108,7 @@ namespace Business_Layer
             return clsSupplierData.Update(SupplierID,SupplierName,Email);
         }
 
-        public bool _Save()
+        public bool Save()
         {
             switch(_Mode)
             {

@@ -51,6 +51,10 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Utility\bin\Debug\Utility.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Categories\frmAddEditCategory.cs">
@@ -80,6 +84,12 @@
     </Compile>
     <Compile Include="Login\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Suppliers\frmAddEditSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Suppliers\frmAddEditSupplier.Designer.cs">
+      <DependentUpon>frmAddEditSupplier.cs</DependentUpon>
     </Compile>
     <Compile Include="Suppliers\frmManageSuppliers.cs">
       <SubType>Form</SubType>
@@ -174,6 +184,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Login\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Suppliers\frmAddEditSupplier.resx">
+      <DependentUpon>frmAddEditSupplier.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\frmManageSuppliers.resx">
       <DependentUpon>frmManageSuppliers.cs</DependentUpon>

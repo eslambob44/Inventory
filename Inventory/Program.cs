@@ -22,7 +22,7 @@ namespace Inventory
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmManageSuppliers());
+            Application.Run(new frmLogin());
         }
     }
 }

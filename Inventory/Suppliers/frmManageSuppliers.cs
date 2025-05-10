@@ -83,5 +83,51 @@ namespace Inventory.Suppliers
                 }
             }
         }
+
+        uint GetSelectedSupplierID()
+        {
+            return Convert.ToUInt32(dgvSuppliers.SelectedRows[0].Cells["Supplier ID"].Value.ToString());
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint SupplierID = GetSelectedSupplierID();
+            frmSupplierInfo frm = new frmSupplierInfo(SupplierID);
+            frm.ShowDialog();
+        }
+
+        private void btnAddPerson_Click(object sender, EventArgs e)
+        {
+            frmAddEditSupplier frm = new frmAddEditSupplier();  
+            frm.ShowDialog();
+            dtSuppliers = clsSupplier.List();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint supplierID = GetSelectedSupplierID();
+            frmAddEditSupplier frm = new frmAddEditSupplier(supplierID);
+            frm.ShowDialog();
+            dtSuppliers = clsSupplier.List();
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if(MessageBox.Show("Are you sure you want to delete this supplier?","Confirm",
+                MessageBoxButtons.YesNo,MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                if(clsSupplier.Delete(GetSelectedSupplierID()))
+                {
+                    dtSuppliers = clsSupplier.List();
+                    MessageBox.Show("Supplier Deleted Successfully");
+
+                }
+                else
+                {
+                    MessageBox.Show("Cannot delete supplier , Linked to other products", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }

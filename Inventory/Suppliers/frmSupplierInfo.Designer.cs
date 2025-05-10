@@ -44,7 +44,7 @@
             this.btnClose.Location = new System.Drawing.Point(653, 181);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(127, 43);
-            this.btnClose.TabIndex = 29;
+            this.btnClose.TabIndex = 1;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -69,12 +69,13 @@
             this.ctrlShowSupplierInfo1.Message = "Cannot find supplier";
             this.ctrlShowSupplierInfo1.Name = "ctrlShowSupplierInfo1";
             this.ctrlShowSupplierInfo1.Size = new System.Drawing.Size(768, 127);
-            this.ctrlShowSupplierInfo1.TabIndex = 31;
+            this.ctrlShowSupplierInfo1.TabIndex = 0;
             // 
             // frmSupplierInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(792, 243);
             this.Controls.Add(this.ctrlShowSupplierInfo1);
             this.Controls.Add(this.btnClose);

@@ -52,7 +52,7 @@
             this.ctrlShowSupplierInfo1.Message = "Cannot find supplier";
             this.ctrlShowSupplierInfo1.Name = "ctrlShowSupplierInfo1";
             this.ctrlShowSupplierInfo1.Size = new System.Drawing.Size(732, 130);
-            this.ctrlShowSupplierInfo1.TabIndex = 0;
+            this.ctrlShowSupplierInfo1.TabIndex = 4;
             this.ctrlShowSupplierInfo1.onSupplierChanged += new System.EventHandler<Inventory.Suppliers.Controls.ctrlShowSupplierInfo.SupplierEventArgs>(this.ctrlShowSupplierInfo1_onSupplierChanged);
             // 
             // btnAddPerson
@@ -63,7 +63,7 @@
             this.btnAddPerson.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddPerson.Name = "btnAddPerson";
             this.btnAddPerson.Size = new System.Drawing.Size(51, 30);
-            this.btnAddPerson.TabIndex = 22;
+            this.btnAddPerson.TabIndex = 3;
             this.btnAddPerson.UseVisualStyleBackColor = true;
             this.btnAddPerson.Click += new System.EventHandler(this.btnAddPerson_Click);
             // 
@@ -87,7 +87,7 @@
             this.cbFind.Location = new System.Drawing.Point(107, 32);
             this.cbFind.Name = "cbFind";
             this.cbFind.Size = new System.Drawing.Size(163, 29);
-            this.cbFind.TabIndex = 18;
+            this.cbFind.TabIndex = 0;
             this.cbFind.SelectedIndexChanged += new System.EventHandler(this.cbFind_SelectedIndexChanged);
             // 
             // btnFind
@@ -96,7 +96,7 @@
             this.btnFind.Location = new System.Drawing.Point(519, 31);
             this.btnFind.Name = "btnFind";
             this.btnFind.Size = new System.Drawing.Size(94, 30);
-            this.btnFind.TabIndex = 21;
+            this.btnFind.TabIndex = 2;
             this.btnFind.Text = "Find";
             this.btnFind.UseVisualStyleBackColor = true;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
@@ -106,7 +106,7 @@
             this.txtFind.Location = new System.Drawing.Point(287, 32);
             this.txtFind.Name = "txtFind";
             this.txtFind.Size = new System.Drawing.Size(226, 29);
-            this.txtFind.TabIndex = 20;
+            this.txtFind.TabIndex = 1;
             this.txtFind.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFind_KeyPress);
             this.txtFind.Validating += new System.ComponentModel.CancelEventHandler(this.txtFind_Validating);
             // 

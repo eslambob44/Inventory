@@ -100,9 +100,9 @@ namespace Business_Layer
         /// list categories asynchronously
         /// </summary>
         /// <returns></returns>
-        static public Task<DataTable> ListAsync()
+        async static public Task<DataTable> ListAsync()
         {
-            return clsCategoryData.ListAsync();
+            return await clsCategoryData.ListAsync();
         }
 
         private bool _AddNew()

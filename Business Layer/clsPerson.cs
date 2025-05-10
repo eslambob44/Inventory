@@ -163,9 +163,9 @@ namespace Business_Layer
         /// 
         /// </summary>
         /// <returns>data table of all people in the database</returns>
-        static public Task<DataTable> ListAsync()
+        async static public Task<DataTable> ListAsync()
         {
-            return clsPersonData.ListAsync();
+            return await clsPersonData.ListAsync();
         }
 
         static public DataTable List()
@@ -185,14 +185,19 @@ namespace Business_Layer
 
             if(IsUpdated)
             {
-                _DeleteImage(_OriginalImagePath);
-                _OriginalImagePath = ImagePath;
-                
+                if (ImagePath != _OriginalImagePath)
+                {
+                    _DeleteImage(_OriginalImagePath);
+                    _OriginalImagePath = ImagePath;
+                }
             }
             else
             {
-                _DeleteImage(ImagePath);
-                ImagePath = _OriginalImagePath;
+                if (ImagePath != _OriginalImagePath)
+                {
+                    _DeleteImage(ImagePath);
+                    ImagePath = _OriginalImagePath;
+                }
             }
             return IsUpdated;
         }

@@ -71,9 +71,9 @@ namespace Business_Layer
             return clsSupplierData.List();
         }
 
-        static public Task<DataTable> ListAsync()
+        async static public Task<DataTable> ListAsync()
         {
-            return clsSupplierData.ListAsync();
+            return await clsSupplierData.ListAsync();
         }
 
         static public bool IsSupplierExists(string SupplierName)

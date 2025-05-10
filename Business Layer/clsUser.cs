@@ -222,9 +222,9 @@ namespace DVLD_BusinessLayer
         /// list all users asynchronously
         /// </summary>
         /// <returns></returns>
-        static public Task<DataTable> ListUsersAsync()
+        async static public Task<DataTable> ListUsersAsync()
         {
-            return clsUserData.ListAsync();
+            return await clsUserData.ListAsync();
         }
 
         /// <summary>

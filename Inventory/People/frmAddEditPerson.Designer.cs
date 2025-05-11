@@ -34,7 +34,6 @@
             this.lblSetImage = new System.Windows.Forms.LinkLabel();
             this.lblPhone = new System.Windows.Forms.Label();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-            this.txtPhone = new System.Windows.Forms.TextBox();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnSave = new System.Windows.Forms.Button();
@@ -66,6 +65,7 @@
             this.lblPersonID = new System.Windows.Forms.Label();
             this.ctrlPersonImage1 = new Inventory.People.Controls.ctrlPersonImage();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.txtPhone = new Inventory.Controls.ctrlTextBoxValidate();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
@@ -116,16 +116,6 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
-            // txtPhone
-            // 
-            this.txtPhone.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhone.Location = new System.Drawing.Point(513, 129);
-            this.txtPhone.Name = "txtPhone";
-            this.txtPhone.Size = new System.Drawing.Size(150, 22);
-            this.txtPhone.TabIndex = 8;
-            this.txtPhone.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPhone_KeyPress);
-            this.txtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.txtEmpty_Validating);
-            // 
             // openFileDialog1
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
@@ -134,11 +124,11 @@
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.txtPhone);
             this.panel1.Controls.Add(this.lblRemoveImage);
             this.panel1.Controls.Add(this.lblSetImage);
             this.panel1.Controls.Add(this.btnSave);
             this.panel1.Controls.Add(this.btnClose);
-            this.panel1.Controls.Add(this.txtPhone);
             this.panel1.Controls.Add(this.pictureBox6);
             this.panel1.Controls.Add(this.lblPhone);
             this.panel1.Controls.Add(this.pictureBox4);
@@ -469,6 +459,15 @@
             this.pictureBox2.TabIndex = 28;
             this.pictureBox2.TabStop = false;
             // 
+            // txtPhone
+            // 
+            this.txtPhone.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.txtPhone.Location = new System.Drawing.Point(513, 129);
+            this.txtPhone.Name = "txtPhone";
+            this.txtPhone.Size = new System.Drawing.Size(150, 22);
+            this.txtPhone.TabIndex = 44;
+            this.txtPhone.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.Int;
+            // 
             // frmAddEditPerson
             // 
             this.AcceptButton = this.btnSave;
@@ -509,7 +508,6 @@
         private System.Windows.Forms.Label lblPhone;
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.TextBox txtPhone;
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.RadioButton rbGendorFemale;
         private System.Windows.Forms.RadioButton rbGendorMale;
@@ -537,5 +535,6 @@
         private System.Windows.Forms.Label lblPersonID;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private Controls.ctrlPersonImage ctrlPersonImage1;
+        private Inventory.Controls.ctrlTextBoxValidate txtPhone;
     }
 }

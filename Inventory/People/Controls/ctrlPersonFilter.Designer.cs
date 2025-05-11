@@ -32,9 +32,9 @@
             this.ctrlShowPersonInfo1 = new Inventory.People.Controls.ctrlShowPersonInfo();
             this.label1 = new System.Windows.Forms.Label();
             this.cbFind = new System.Windows.Forms.ComboBox();
-            this.txtFind = new System.Windows.Forms.TextBox();
             this.btnFind = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtFind = new Inventory.Controls.ctrlTextBoxValidate();
             this.btnAddPerson = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -74,15 +74,6 @@
             this.cbFind.TabIndex = 0;
             this.cbFind.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
-            // txtFind
-            // 
-            this.txtFind.Location = new System.Drawing.Point(260, 32);
-            this.txtFind.Name = "txtFind";
-            this.txtFind.Size = new System.Drawing.Size(166, 29);
-            this.txtFind.TabIndex = 1;
-            this.txtFind.TextChanged += new System.EventHandler(this.txtFind_TextChanged);
-            this.txtFind.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFind_KeyPress);
-            // 
             // btnFind
             // 
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -96,12 +87,12 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.txtFind);
             this.groupBox1.Controls.Add(this.btnAddPerson);
             this.groupBox1.Controls.Add(this.ctrlShowPersonInfo1);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.cbFind);
             this.groupBox1.Controls.Add(this.btnFind);
-            this.groupBox1.Controls.Add(this.txtFind);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
@@ -109,6 +100,15 @@
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Filter Person";
+            // 
+            // txtFind
+            // 
+            this.txtFind.Location = new System.Drawing.Point(260, 32);
+            this.txtFind.Name = "txtFind";
+            this.txtFind.Size = new System.Drawing.Size(166, 29);
+            this.txtFind.TabIndex = 18;
+            this.txtFind.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.String;
+            this.txtFind.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFind_KeyPress);
             // 
             // btnAddPerson
             // 
@@ -138,11 +138,11 @@
 
         #endregion
         private System.Windows.Forms.Button btnFind;
-        private System.Windows.Forms.TextBox txtFind;
         private System.Windows.Forms.ComboBox cbFind;
         private System.Windows.Forms.Label label1;
         private ctrlShowPersonInfo ctrlShowPersonInfo1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button btnAddPerson;
+        private Inventory.Controls.ctrlTextBoxValidate txtFind;
     }
 }

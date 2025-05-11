@@ -1,4 +1,5 @@
 ﻿using Business_Layer;
+using Inventory.Controls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +24,9 @@ namespace Inventory.People.Controls
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             _FindBy = (enFindBy)cbFind.SelectedIndex;
+            txtFind.ValidateType = (_FindBy == enFindBy.NationalNumber) ?
+                ctrlTextBoxValidate.enValidate.String :
+                ctrlTextBoxValidate.enValidate.Int;
             txtFind.Clear();
         }
 
@@ -44,13 +48,7 @@ namespace Inventory.People.Controls
 
         private void txtFind_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if(_FindBy == enFindBy.PersonID)
-            {
-                if(!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-                {
-                    e.Handled = true;
-                }
-            }
+            
 
             if (e.KeyChar == 13)
                 btnFind.PerformClick();

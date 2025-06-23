@@ -26,9 +26,19 @@ namespace Inventory.Products.Controls
                 {
                     _DefaultImage = value;
                     Image = _DefaultImage;
+                    ErrorImage = _DefaultImage;
                 }
             } 
         } 
+
+        new public string ImageLocation
+        {
+            get  { return base.ImageLocation; }
+            set 
+            {
+                base.ImageLocation = value;
+            }
+        }
         public ctrlMandatoryPictureBox()
         {
             InitializeComponent();

@@ -1,4 +1,5 @@
 ﻿using Business_Layer;
+using Inventory.Controls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -62,27 +63,21 @@ namespace Inventory.Suppliers
             txtFilter.Clear();
             txtFilter.Visible = _Filter != enFilter.None;
             FilterValue = "";
+            txtFilter.ValidateType = (_Filter == enFilter.SupplierID) ?
+                ctrlTextBoxFilter.enValidate.Int :
+                ctrlTextBoxFilter.enValidate.String;
             base.ApplyFilter(_Filter, FilterValue, _dtSuppliers.DefaultView);
         }
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            FilterValue = txtFilter.Text;
+            FilterValue = txtFilter.FilterText;
             base.ApplyFilter(_Filter, FilterValue, _dtSuppliers.DefaultView , cbFilter.Text);
         }
 
        
 
-        private void txtFilter_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if(_Filter == enFilter.SupplierID)
-            {
-                if(!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-                {
-                    e.Handled = true;
-                }
-            }
-        }
+        
 
         uint GetSelectedSupplierID()
         {

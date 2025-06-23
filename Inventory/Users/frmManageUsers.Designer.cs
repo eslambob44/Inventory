@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmManageUsers));
             this.cbIsActive = new System.Windows.Forms.ComboBox();
-            this.mtxtFilter = new System.Windows.Forms.MaskedTextBox();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.btnAddUser = new System.Windows.Forms.Button();
@@ -47,6 +46,7 @@
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dgvUsers = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
+            this.mtxtFilter = new Inventory.Controls.ctrlTextBoxFilter();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
@@ -66,16 +66,6 @@
             this.cbIsActive.TabIndex = 22;
             this.cbIsActive.Visible = false;
             this.cbIsActive.SelectedIndexChanged += new System.EventHandler(this.cbIsActive_SelectedIndexChanged);
-            // 
-            // mtxtFilter
-            // 
-            this.mtxtFilter.Location = new System.Drawing.Point(282, 231);
-            this.mtxtFilter.Name = "mtxtFilter";
-            this.mtxtFilter.Size = new System.Drawing.Size(187, 29);
-            this.mtxtFilter.TabIndex = 21;
-            this.mtxtFilter.Visible = false;
-            this.mtxtFilter.TextChanged += new System.EventHandler(this.mtxtFilter_TextChanged);
-            this.mtxtFilter.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mtxtFilter_KeyPress);
             // 
             // cbFilter
             // 
@@ -145,7 +135,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(246, 12);
+            this.pictureBox1.Location = new System.Drawing.Point(267, 12);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(207, 155);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -236,20 +226,29 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Modern No. 20", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(7)))), ((int)(((byte)(13)))));
-            this.label1.Location = new System.Drawing.Point(242, 184);
+            this.label1.Location = new System.Drawing.Point(265, 184);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(211, 36);
             this.label1.TabIndex = 14;
             this.label1.Text = "Manage Users";
+            // 
+            // mtxtFilter
+            // 
+            this.mtxtFilter.Location = new System.Drawing.Point(282, 230);
+            this.mtxtFilter.Name = "mtxtFilter";
+            this.mtxtFilter.Size = new System.Drawing.Size(187, 29);
+            this.mtxtFilter.TabIndex = 23;
+            this.mtxtFilter.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.Int;
+            this.mtxtFilter.TextChanged += new System.EventHandler(this.mtxtFilter_TextChanged);
             // 
             // frmManageUsers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(751, 673);
-            this.Controls.Add(this.cbIsActive);
+            this.ClientSize = new System.Drawing.Size(739, 673);
             this.Controls.Add(this.mtxtFilter);
+            this.Controls.Add(this.cbIsActive);
             this.Controls.Add(this.cbFilter);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.btnAddUser);
@@ -259,7 +258,7 @@
             this.Controls.Add(this.dgvUsers);
             this.Controls.Add(this.label1);
             this.Name = "frmManageUsers";
-            this.Text = "frmManageUsers";
+            this.Text = "Manage Users";
             this.Load += new System.EventHandler(this.frmManageUsers_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
@@ -272,7 +271,6 @@
         #endregion
 
         private System.Windows.Forms.ComboBox cbIsActive;
-        private System.Windows.Forms.MaskedTextBox mtxtFilter;
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btnAddUser;
@@ -288,5 +286,6 @@
         private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
         private System.Windows.Forms.DataGridView dgvUsers;
         private System.Windows.Forms.Label label1;
+        private Inventory.Controls.ctrlTextBoxFilter mtxtFilter;
     }
 }

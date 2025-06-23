@@ -21,6 +21,8 @@ namespace Inventory.Controls
 
         public enum enValidate { Int , String , Float }
         private enValidate _ValidateType  = enValidate.Int;
+
+        public event EventHandler<EventArgs> onValidateTypeChanged;
         public enValidate ValidateType
         {
             get { return _ValidateType; }
@@ -28,6 +30,7 @@ namespace Inventory.Controls
             {
                 _ValidateType = value;
                 this.Clear();
+                onValidateTypeChanged?.Invoke(this, EventArgs.Empty);
             }
         }
 

@@ -1,5 +1,6 @@
 ﻿using DVLD_BusinessLayer;
 using Inventory;
+using Inventory.Controls;
 using Inventory.People;
 using Inventory.Users;
 using Inventory.Util;
@@ -171,7 +172,9 @@ namespace DVLD_PresentationLayer.Users
         {
             _Filter = (enFilter)cbFilter.SelectedIndex;
             _ShowFilterControl();
-
+            mtxtFilter.ValidateType = ((_Filter == enFilter.UserID || _Filter == enFilter.PersonID))?
+                ctrlTextBoxFilter.enValidate.Int:
+                ctrlTextBoxFilter.enValidate.String;
 
             _FilterValue = "";
             base.ApplyFilter(_Filter,_FilterValue,_dtUsers.DefaultView,cbFilter.Text);
@@ -190,18 +193,13 @@ namespace DVLD_PresentationLayer.Users
 
         private void mtxtFilter_TextChanged(object sender, EventArgs e)
         {
-            _FilterValue = mtxtFilter.Text;
+            _FilterValue = mtxtFilter.FilterText;
             base.ApplyFilter(_Filter, _FilterValue, _dtUsers.DefaultView, cbFilter.Text);
         }
 
 
 
-        private void mtxtFilter_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (_Filter == enFilter.UserID || _Filter == enFilter.PersonID)
-                e.Handled = (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar));
-
-        }
+        
 
         
     }

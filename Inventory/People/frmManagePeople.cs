@@ -85,26 +85,21 @@ namespace Inventory.People
                     txtFilter.Text = "";
                     break;
             }
+            if (_Filter == enFilter.PersonID)
+                txtFilter.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.Int;
+            else
+                txtFilter.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.String;
 
             base.ApplyFilter(_Filter, "", _dtPeople.DefaultView);
         }
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            _FilterValue = txtFilter.Text;
+            _FilterValue = txtFilter.FilterText;
             base.ApplyFilter(_Filter , _FilterValue , dtPeople.DefaultView , cbFilter.Text);
         }
 
-        private void txtFilter_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if(_Filter == enFilter.PersonID)
-            {
-                if(!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-                {
-                    e.Handled = true;
-                }
-            }
-        }
+        
 
         private void cbGender_SelectedIndexChanged(object sender, EventArgs e)
         {

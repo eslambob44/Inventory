@@ -79,6 +79,12 @@
     <Compile Include="Controls\ctrlTextBoxValidate.Designer.cs">
       <DependentUpon>ctrlTextBoxValidate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\ctrlTextBoxFilter.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\ctrlTextBoxFilter.Designer.cs">
+      <DependentUpon>ctrlTextBoxFilter.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,6 +102,12 @@
     </Compile>
     <Compile Include="Controls\ctrlMandatoryPictureBox.Designer.cs">
       <DependentUpon>ctrlMandatoryPictureBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\Controls\ctrlShortProductInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Products\Controls\ctrlShortProductInfo.Designer.cs">
+      <DependentUpon>ctrlShortProductInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Suppliers\Controls\ctrlShowSupplierInfo.cs">
       <SubType>UserControl</SubType>
@@ -215,6 +227,9 @@
     <EmbeddedResource Include="Login\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Products\Controls\ctrlShortProductInfo.resx">
+      <DependentUpon>ctrlShortProductInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\Controls\ctrlShowSupplierInfo.resx">
       <DependentUpon>ctrlShowSupplierInfo.cs</DependentUpon>
     </EmbeddedResource>
@@ -311,9 +326,7 @@
   <ItemGroup>
     <None Include="Resources\product 72.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Products\Controls\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="Resources\Quesion Mark 512.png" />
   </ItemGroup>

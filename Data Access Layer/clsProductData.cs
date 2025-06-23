@@ -380,6 +380,39 @@ namespace Data_Access_Layer
             return dtProducts;
         }
 
+        static public DataTable ListProductsID(string ProductName , short? CategoryID)
+        {
+            DataTable dtProducts = new DataTable();
+            try
+            {
+                using(SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    using(SqlCommand  Command = new SqlCommand("SP_ListProductsByNameAndCategory" , Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+                        Command.Parameters.AddWithValue("@ProductName", ProductName);
+                        if (CategoryID != null)
+                            Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        else
+                            Command.Parameters.AddWithValue("@CategoryID", DBNull.Value);
+                        Connection.Open();
+                        using(SqlDataReader Reader = Command.ExecuteReader())
+                        {
+                            if(Reader.HasRows)
+                            {
+                                dtProducts.Load(Reader) ;
+                            }
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dtProducts;
+        }
+
         async static public Task<DataTable> ListProductsIDAsync()
         {
             DataTable dtProducts = new DataTable();

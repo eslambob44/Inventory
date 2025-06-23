@@ -1,6 +1,7 @@
 ﻿using DVLD_PresentationLayer.Users;
 using Inventory.Categories;
 using Inventory.People;
+using Inventory.Products;
 using Inventory.Suppliers;
 using Inventory.Users;
 using Inventory.Util;
@@ -67,6 +68,12 @@ namespace Inventory
         private void manageSuppliersToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManageSuppliers frm = new frmManageSuppliers();
+            frm.Show();
+        }
+
+        private void manageProductsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageProducts frm = new frmManageProducts();
             frm.Show();
         }
     }

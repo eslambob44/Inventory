@@ -32,14 +32,14 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlShortProductInfo));
             this.ctrlMandatoryPictureBox1 = new Inventory.Products.Controls.ctrlMandatoryPictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
             this.lblCategory = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
             this.lblProductD = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.ctrlMandatoryPictureBox1)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -47,6 +47,7 @@
             // 
             // ctrlMandatoryPictureBox1
             // 
+            this.ctrlMandatoryPictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.ctrlMandatoryPictureBox1.DefaultImage = ((System.Drawing.Image)(resources.GetObject("ctrlMandatoryPictureBox1.DefaultImage")));
             this.ctrlMandatoryPictureBox1.ErrorImage = ((System.Drawing.Image)(resources.GetObject("ctrlMandatoryPictureBox1.ErrorImage")));
             this.ctrlMandatoryPictureBox1.Location = new System.Drawing.Point(503, 28);
@@ -74,6 +75,28 @@
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             // 
+            // btnDelete
+            // 
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Image = ((System.Drawing.Image)(resources.GetObject("btnDelete.Image")));
+            this.btnDelete.Location = new System.Drawing.Point(457, 65);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(40, 32);
+            this.btnDelete.TabIndex = 38;
+            this.toolTip1.SetToolTip(this.btnDelete, "Delete Product");
+            this.btnDelete.UseVisualStyleBackColor = true;
+            // 
+            // btnEdit
+            // 
+            this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEdit.Image = ((System.Drawing.Image)(resources.GetObject("btnEdit.Image")));
+            this.btnEdit.Location = new System.Drawing.Point(457, 28);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(40, 32);
+            this.btnEdit.TabIndex = 37;
+            this.toolTip1.SetToolTip(this.btnEdit, "Edit Product");
+            this.btnEdit.UseVisualStyleBackColor = true;
+            // 
             // lblCategory
             // 
             this.lblCategory.AutoSize = true;
@@ -97,6 +120,7 @@
             // lblProductName
             // 
             this.lblProductName.AutoSize = true;
+            this.lblProductName.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblProductName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.lblProductName.ForeColor = System.Drawing.Color.Brown;
             this.lblProductName.Location = new System.Drawing.Point(158, 77);
@@ -104,6 +128,8 @@
             this.lblProductName.Size = new System.Drawing.Size(29, 20);
             this.lblProductName.TabIndex = 34;
             this.lblProductName.Text = "??";
+            this.lblProductName.MouseEnter += new System.EventHandler(this.lblProductName_MouseEnter);
+            this.lblProductName.MouseLeave += new System.EventHandler(this.lblProductName_MouseLeave);
             // 
             // lblProductD
             // 
@@ -134,28 +160,6 @@
             this.label1.Size = new System.Drawing.Size(100, 20);
             this.label1.TabIndex = 31;
             this.label1.Text = "Product ID:";
-            // 
-            // btnEdit
-            // 
-            this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEdit.Image = ((System.Drawing.Image)(resources.GetObject("btnEdit.Image")));
-            this.btnEdit.Location = new System.Drawing.Point(457, 28);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(40, 32);
-            this.btnEdit.TabIndex = 37;
-            this.toolTip1.SetToolTip(this.btnEdit, "Edit Product");
-            this.btnEdit.UseVisualStyleBackColor = true;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Image = ((System.Drawing.Image)(resources.GetObject("btnDelete.Image")));
-            this.btnDelete.Location = new System.Drawing.Point(457, 65);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(40, 32);
-            this.btnDelete.TabIndex = 38;
-            this.toolTip1.SetToolTip(this.btnDelete, "Delete Product");
-            this.btnDelete.UseVisualStyleBackColor = true;
             // 
             // toolTip1
             // 

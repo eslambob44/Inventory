@@ -16,7 +16,10 @@ namespace Inventory.Products.Controls
         public ctrlShortProductInfo()
         {
             InitializeComponent();
+
+
         }
+
 
         public void Find(uint ProductID)
         {
@@ -57,6 +60,16 @@ namespace Inventory.Products.Controls
             lblProductName.Text = "??";
             lblCategory.Text = "??";
             ctrlMandatoryPictureBox1.Image = ctrlMandatoryPictureBox1.DefaultImage;
+        }
+
+        private void lblProductName_MouseEnter(object sender, EventArgs e)
+        {
+            lblProductName.ForeColor = ColorTranslator.FromHtml("#DEDC4A");
+        }
+
+        private void lblProductName_MouseLeave(object sender, EventArgs e)
+        {
+            lblProductName.ForeColor = Color.Brown;
         }
     }
 }

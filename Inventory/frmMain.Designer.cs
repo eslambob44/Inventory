@@ -40,6 +40,7 @@
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageProductsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,7 +63,8 @@
             // 
             this.inventoryToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.manageCategoriesToolStripMenuItem,
-            this.manageSuppliersToolStripMenuItem});
+            this.manageSuppliersToolStripMenuItem,
+            this.manageProductsToolStripMenuItem});
             this.inventoryToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("inventoryToolStripMenuItem.Image")));
             this.inventoryToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.inventoryToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
@@ -152,6 +154,14 @@
             this.signOutToolStripMenuItem.Text = "Sign Out";
             this.signOutToolStripMenuItem.Click += new System.EventHandler(this.signOutToolStripMenuItem_Click);
             // 
+            // manageProductsToolStripMenuItem
+            // 
+            this.manageProductsToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageProductsToolStripMenuItem.Image")));
+            this.manageProductsToolStripMenuItem.Name = "manageProductsToolStripMenuItem";
+            this.manageProductsToolStripMenuItem.Size = new System.Drawing.Size(314, 70);
+            this.manageProductsToolStripMenuItem.Text = "Manage Products";
+            this.manageProductsToolStripMenuItem.Click += new System.EventHandler(this.manageProductsToolStripMenuItem_Click);
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -189,5 +199,6 @@
         private System.Windows.Forms.ToolStripMenuItem signOutToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem manageCategoriesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem manageSuppliersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageProductsToolStripMenuItem;
     }
 }

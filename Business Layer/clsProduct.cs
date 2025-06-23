@@ -248,5 +248,26 @@ namespace Business_Layer
         {
             return await clsProductData.ListProductsIDAsync();
         }
+        /// <summary>
+        /// List Products By ID
+        /// </summary>
+        /// <param name="ProductName">Product Name</param>
+        /// <param name="CategoryID"> Category ID And If Null It Will Get All Categories</param>
+        /// <returns></returns>
+        static public DataTable ListProductsID(string ProductName , ushort? CategoryID)
+        {
+            return clsProductData.ListProductsID(ProductName, (short?)CategoryID);
+        }
+        /// <summary>
+        /// List Products By ID
+        /// </summary>
+        /// <param name="ProductName">Product Name</param>
+        /// <param name="CategoryName">Category Name if null or not found it will get all categories</param>
+        /// <returns></returns>
+        static public DataTable ListProductsID(string ProductName , string CategoryName)
+        {
+            ushort? CategoryID = clsCategory.Find(CategoryName)?.CategoryID;
+            return clsProductData.ListProductsID(ProductName, (short?)CategoryID);
+        }
     }
 }

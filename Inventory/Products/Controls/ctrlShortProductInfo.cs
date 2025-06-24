@@ -71,5 +71,12 @@ namespace Inventory.Products.Controls
         {
             lblProductName.ForeColor = Color.Brown;
         }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            frmAddEditProduct frm = new frmAddEditProduct(Product.ProductID);
+            frm.OnUpdateOrInsertProduct += Find;
+            frm.ShowDialog();
+        }
     }
 }

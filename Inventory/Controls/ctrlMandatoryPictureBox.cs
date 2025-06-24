@@ -37,7 +37,19 @@ namespace Inventory.Products.Controls
             set 
             {
                 base.ImageLocation = value;
+                try
+                {
+                    base.Load();
+                }
+                catch(Exception ex)
+                {
+                    Image = DefaultImage;
+                }
+
+
+                onImageChanged?.Invoke(this, EventArgs.Empty);      
             }
+            
         }
         public ctrlMandatoryPictureBox()
         {
@@ -58,8 +70,14 @@ namespace Inventory.Products.Controls
         new public Image Image
         {
             get { return base.Image; }
-            set { base.Image = value; }
+            set 
+            {
+                base.Image = value;
+                onImageChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
+
+        public event EventHandler onImageChanged;
 
 
 
@@ -73,7 +91,7 @@ namespace Inventory.Products.Controls
         /// <returns></returns>
         public bool IsValidImage()
         {
-            return !(this.Image == null || this.Image == _DefaultImage );
+            return !(this.Image == null || this.Image == _DefaultImage || this.Image == ErrorImage);
         }
 
         protected override void OnPaint(PaintEventArgs pe)

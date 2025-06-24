@@ -96,6 +96,7 @@
             this.btnEdit.TabIndex = 37;
             this.toolTip1.SetToolTip(this.btnEdit, "Edit Product");
             this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // lblCategory
             // 

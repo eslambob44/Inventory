@@ -21,7 +21,15 @@ namespace Inventory.Products.Controls
         }
 
 
-        public void Find(uint ProductID)
+        public void OnUpdateProduct(frmAddEditProduct.enMode Mode, uint ProductID)
+        {
+            if (Mode == frmAddEditProduct.enMode.Update)
+            {
+                Find(ProductID);
+            }
+        }
+
+        public void Find( uint ProductID)
         {
             Find(() => { return clsProduct.Find(ProductID); });
         }
@@ -72,12 +80,46 @@ namespace Inventory.Products.Controls
             lblProductName.ForeColor = Color.Brown;
         }
 
+        public void Edit()
+        {
+            btnEdit.PerformClick();
+        }
+
+        public void Delete()
+        {
+            btnDelete.PerformClick();
+        }
+
         private void btnEdit_Click(object sender, EventArgs e)
         {
             frmAddEditProduct frm = new frmAddEditProduct(Product.ProductID);
-            frm.OnUpdateOrInsertProduct += Find;
+            frm.OnUpdateOrInsertProduct += OnUpdateProduct;
 
             frm.ShowDialog();
+        }
+
+        public event EventHandler OnDeleteProduct;
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+           if( MessageBox.Show("Are you sure you want to delete this product?" , ""
+               ,MessageBoxButtons.YesNo , MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                if(clsProduct.DeleteProduct(Product.ProductID))
+                {
+
+                    MessageBox.Show("Product Deleted Successfully", ""
+                        , MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    OnDeleteProduct?.Invoke(this,EventArgs.Empty);
+                    LoadEmptyForm();
+                    Product = null;
+                }
+                else
+                {
+                    MessageBox.Show("Cannot Delete Product","",
+                        MessageBoxButtons.OK,MessageBoxIcon.Error);
+                }
+            }
+
         }
     }
 }

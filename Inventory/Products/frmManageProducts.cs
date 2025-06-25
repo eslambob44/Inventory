@@ -37,6 +37,7 @@ namespace Inventory.Products
                 ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
                 ctrl.Find((Convert.ToUInt32(dtProducts.Rows[i]["ID"].ToString())));
                 ctrl.ContextMenuStrip = contextMenuStrip1;
+                ctrl.OnDeleteProduct += DeleteProduct;
                 lock (LockObject)
                 {
                     li.Add(ctrl);
@@ -75,6 +76,14 @@ namespace Inventory.Products
             ListProducts(dt);
         }
 
+        void OnAddNewProducts(frmAddEditProduct.enMode Mode, uint ProductID)
+        {
+            if(Mode == frmAddEditProduct.enMode.AddNew)
+            {
+                FilterProducts();
+            }
+        }
+
         private void frmManageProducts_Load(object sender, EventArgs e)
         {
             
@@ -97,7 +106,19 @@ namespace Inventory.Products
 
         private void btnAddNewProduct_Click(object sender, EventArgs e)
         {
+            frmAddEditProduct frm = new frmAddEditProduct();
+            frm.OnUpdateOrInsertProduct += OnAddNewProducts;
+            frm.ShowDialog();
+        }
 
+        private void DeleteProduct(object sender, EventArgs e)
+        {
+            ctrlShortProductInfo ctrl = sender as ctrlShortProductInfo;
+            if (flowLayoutPanel1.Controls.Contains(ctrl))
+            {
+                flowLayoutPanel1.Controls.Remove(ctrl);
+                lblRecords.Text = "#Records: " + flowLayoutPanel1.Controls.Count;
+            }
         }
     }
 }

@@ -66,7 +66,7 @@ namespace Inventory.Products
                 }
             }
         }
-        enum enMode { AddNew , Update}
+        public enum enMode { AddNew , Update}
 
         enMode _Mode;
 
@@ -199,7 +199,7 @@ namespace Inventory.Products
             }
         }
 
-        public Action<uint> OnUpdateOrInsertProduct ;
+        public Action<enMode ,uint> OnUpdateOrInsertProduct ;
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -218,8 +218,8 @@ namespace Inventory.Products
             if (_Product.Save())
             {
                 string State = (_Mode == enMode.AddNew)? "Added" : "Updated";
-                if (_Mode == enMode.Update)
-                    OnUpdateOrInsertProduct?.Invoke(_Product.ProductID);
+                
+                OnUpdateOrInsertProduct?.Invoke(_Mode , _Product.ProductID);
                 _Mode = enMode.Update;
                 _LoadUpdatedFormTitle();
                 MessageBox.Show("Product "+State+" Successfully","",

@@ -269,5 +269,15 @@ namespace Business_Layer
             ushort? CategoryID = clsCategory.Find(CategoryName)?.CategoryID;
             return clsProductData.ListProductsID(ProductName, (short?)CategoryID);
         }
+
+        static public bool DeleteProduct(uint ProductID)
+        {
+            return clsProductData.Delete((int)ProductID);
+        }
+
+        static public bool DeleteProduct(string UPC)
+        {
+            return clsProductData.Delete(UPC);
+        }
     }
 }

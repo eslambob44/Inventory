@@ -85,6 +85,7 @@
             this.btnDelete.TabIndex = 38;
             this.toolTip1.SetToolTip(this.btnDelete, "Delete Product");
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnEdit
             // 

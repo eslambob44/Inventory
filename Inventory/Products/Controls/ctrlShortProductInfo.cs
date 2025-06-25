@@ -106,15 +106,15 @@ namespace Inventory.Products.Controls
         public event EventHandler OnDeleteProduct;
         private void btnDelete_Click(object sender, EventArgs e)
         {
-           if( MessageBox.Show("Are you sure you want to delete this product?" , ""
+           if( MessageBox.Show("Are you sure you want to delete this product?" , Product.ProductName
                ,MessageBoxButtons.YesNo , MessageBoxIcon.Warning) == DialogResult.Yes)
             {
                 if(clsProduct.DeleteProduct(Product.ProductID))
                 {
-
+                    OnDeleteProduct?.Invoke(this, EventArgs.Empty);
                     MessageBox.Show("Product Deleted Successfully", ""
                         , MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    OnDeleteProduct?.Invoke(this,EventArgs.Empty);
+                    
                     LoadEmptyForm();
                     Product = null;
                 }

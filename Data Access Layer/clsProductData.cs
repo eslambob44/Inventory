@@ -84,48 +84,68 @@ namespace Data_Access_Layer
             return IsUpdated;
         }
 
-        static public bool Delete(int ProductID)
+        static public bool Delete(int ProductID , out string ImageLocation)
         {
             bool IsDeleted = false;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Delete From Products Where ID = @ProductID";
-                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_DeleteProduct", Connection))
                     {
+                        Command.CommandType = CommandType.StoredProcedure;
                         Command.Parameters.AddWithValue("@ProductID", (long)ProductID);
+                        SqlParameter outParam = new SqlParameter("@ProductImagePath", SqlDbType.NVarChar,255) ;
+                        outParam.Direction=ParameterDirection.Output;
+                        Command.Parameters.Add(outParam);
+                        SqlParameter returnParam = new SqlParameter("@ReturnValue" , SqlDbType.Int);
+                        returnParam.Direction = ParameterDirection.ReturnValue;
+                        Command.Parameters.Add(returnParam);
                         Connection.Open();
-                        IsDeleted = Command.ExecuteNonQuery() > 0;
+                        Command.ExecuteNonQuery();
+                        IsDeleted = (int)returnParam.Value > 0;
+                        ImageLocation = Command.Parameters["@ProductImagePath"].Value.ToString();
+
                     }
                 }
             }
             catch (Exception ex)
             {
                 OnErrorOccur?.Invoke(ex);
+                ImageLocation = null;
             }
             return IsDeleted;
         }
 
-        static public bool Delete(string UPC)
+        static public bool Delete(string UPC ,out string ImageLocation)
         {
             bool IsDeleted = false;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Delete From Products Where UPC = @UPC";
-                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_DeleteProductUsingUPC", Connection))
                     {
+                        Command.CommandType = CommandType.StoredProcedure ;
                         Command.Parameters.AddWithValue("@UPC", UPC);
+                        SqlParameter outParam = new SqlParameter("@ProductImagePath", SqlDbType.NVarChar,255);
+                        outParam.Direction = ParameterDirection.Output;
+                        Command.Parameters.Add(outParam);
+                        SqlParameter returnParam = new SqlParameter("@ReturnValue", SqlDbType.Int);
+                        returnParam.Direction = ParameterDirection.ReturnValue;
+                        Command.Parameters.Add(returnParam);
                         Connection.Open();
-                        IsDeleted = Command.ExecuteNonQuery() > 0;
+                        Command.ExecuteNonQuery ();
+                        IsDeleted = (int)returnParam.Value > 0;
+                        ImageLocation = Command.Parameters["@ProductImagePath"].Value.ToString();
+
                     }
                 }
             }
             catch (Exception ex)
             {
                 OnErrorOccur?.Invoke(ex);
+                ImageLocation = null;
             }
             return IsDeleted;
         }

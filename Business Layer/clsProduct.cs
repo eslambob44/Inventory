@@ -270,19 +270,34 @@ namespace Business_Layer
             return clsProductData.ListProductsID(ProductName, (short?)CategoryID);
         }
 
-
+        /// <summary>
+        /// Get list of products based on specific filters
+        /// </summary>
+        /// <param name="ProductName">Product Name</param>
+        /// <param name="CategoryName">Category Name if null or not found it will get all categories</param>
+        /// <returns></returns>
         static public List<clsProduct> FilterProducts(string ProductName, string CategoryName)
         {
             ushort? CategoryID = clsCategory.Find(CategoryName)?.CategoryID;
             return clsProduct.FilterProducts(ProductName, (short?)CategoryID);
         }
-
+        /// <summary>
+        /// Get list of products based on specific filters
+        /// </summary>
+        /// <param name="ProductName">Product Name</param>
+        /// <param name="CategoryID"> Category ID And If Null It Will Get All Categories</param>
+        /// <returns></returns>
         static public List<clsProduct> FilterProducts(string ProductName , short? CategoryID)
         {
             DataTable dtProducts = clsProductData.FilterProducts(ProductName, CategoryID);
             return _ConvertDataTableToList(dtProducts);
         }
 
+
+        /// <summary>
+        /// Get list of products asynchronously
+        /// </summary>
+        /// <returns></returns>
         static public async Task<List<clsProduct>> ListProductsAsync()
         {
             DataTable dtProducts = await clsProductData.ListProductsAsync();
@@ -306,7 +321,8 @@ namespace Business_Layer
                 string DefaultImagePath = (string)dr["DefaultImagePath"];
                 string UPC = (string)dr["UPC"];
                 uint CreatedUserID = (uint)(long)dr["CreatedUserID"];
-                clsProduct Product = new clsProduct(ProductID, ProductName, (ushort)CategoryID, UPC, DefaultImagePath, CreatedUserID);
+                clsProduct Product = new clsProduct(ProductID, ProductName, 
+                    (ushort)CategoryID, UPC, DefaultImagePath, CreatedUserID);
                 lock (LockObject)
                 {
                     liProducts.Add(Product);
@@ -316,16 +332,44 @@ namespace Business_Layer
             return liProducts;
         }
 
+
+        /// <summary>
+        /// Delete product by id
+        /// </summary>
+        /// <param name="ProductID"></param>
+        /// <returns>Return true if deleted successfully otherwise returns false</returns>
         static public bool DeleteProduct(uint ProductID)
         {
-            return clsProductData.Delete((int)ProductID);
+            if( clsProductData.Delete((int)ProductID , out string ImageLocation))
+            {
+                Task.Run(() => clsIO.DeleteFile(ImageLocation));
+                return true;
+            }
+            return false;
         }
-
+        /// <summary>
+        /// delete product by UPC
+        /// </summary>
+        /// <param name="UPC"></param>
+        /// <returns>Return true if deleted successfully otherwise returns false</returns>
         static public bool DeleteProduct(string UPC)
         {
-            return clsProductData.Delete(UPC);
+             if(clsProductData.Delete(UPC , out string ImageLocation))
+            {
+                Task.Run(() => clsIO.DeleteFile(ImageLocation));
+                return true;
+            }
+             return false;
         }
 
+
+        /// <summary>
+        /// get if product fit fill the filters or not
+        /// </summary>
+        /// <param name="ProductID"></param>
+        /// <param name="ProductName"></param>
+        /// <param name="CategoryID"></param>
+        /// <returns></returns>
         static public bool IsValidProductFilter(uint ProductID, string ProductName, short? CategoryID)
         {
             return clsProductData.IsValidProductFilter(ProductID, ProductName, CategoryID);

@@ -130,8 +130,21 @@ namespace Inventory.Products
             if (flowLayoutPanel1.Controls.Contains(ctrl))
             {
                 flowLayoutPanel1.Controls.Remove(ctrl);
+                ctrl.Dispose();
                 lblRecords.Text = "#Records: " + flowLayoutPanel1.Controls.Count;
             }
+        }
+
+        private void EditToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ctrlShortProductInfo ctrl = contextMenuStrip1.SourceControl as ctrlShortProductInfo;
+            ctrl.Edit();
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ctrlShortProductInfo ctrl = contextMenuStrip1.SourceControl as ctrlShortProductInfo;
+            ctrl.Delete();
         }
     }
 }

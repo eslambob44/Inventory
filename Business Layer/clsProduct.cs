@@ -146,7 +146,7 @@ namespace Business_Layer
 
         void _DeleteImage(string ImagePath)
         {
-            clsIO.DeleteFile(ImagePath);
+            Task.Run(() => clsIO.DeleteFile(ImagePath));
         }
 
         bool _AddNew()

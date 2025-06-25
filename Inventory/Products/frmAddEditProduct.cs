@@ -233,5 +233,7 @@ namespace Inventory.Products
                     ,MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        
     }
 }

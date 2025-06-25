@@ -76,6 +76,7 @@ namespace Inventory.Products.Controls
         {
             frmAddEditProduct frm = new frmAddEditProduct(Product.ProductID);
             frm.OnUpdateOrInsertProduct += Find;
+
             frm.ShowDialog();
         }
     }

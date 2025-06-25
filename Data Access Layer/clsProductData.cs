@@ -352,6 +352,34 @@ namespace Data_Access_Layer
             return dtProducts;
         }
 
+        async static public Task<DataTable>ListProductsAsync()
+        {
+            DataTable dtProducts = new DataTable();
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    string Query = @"Select * From Products";
+                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    {
+                        Connection.Open();
+                        using (SqlDataReader Reader = await Command.ExecuteReaderAsync())
+                        {
+                            if (Reader.HasRows)
+                            {
+                                dtProducts.Load(Reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dtProducts;
+        }
+
         static public DataTable ListProductsID()
         {
             DataTable dtProducts = new DataTable();
@@ -440,5 +468,103 @@ namespace Data_Access_Layer
             }
             return dtProducts;
         }
+
+        static public DataTable FilterProducts(string ProductName, short? CategoryID)
+        {
+            DataTable dtProducts = new DataTable();
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    using (SqlCommand Command = new SqlCommand("SP_ListAllProductsByNameAndCategory", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+                        Command.Parameters.AddWithValue("@ProductName", ProductName);
+                        if (CategoryID != null)
+                            Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        else
+                            Command.Parameters.AddWithValue("@CategoryID", DBNull.Value);
+                        Connection.Open();
+                        using (SqlDataReader Reader = Command.ExecuteReader())
+                        {
+                            if (Reader.HasRows)
+                            {
+                                dtProducts.Load(Reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dtProducts;
+        }
+
+
+        async static public Task<DataTable> FilterProductsAsync(string ProductName, short? CategoryID)
+        {
+            DataTable dtProducts = new DataTable();
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    using (SqlCommand Command = new SqlCommand("SP_ListAllProductsByNameAndCategory", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+                        Command.Parameters.AddWithValue("@ProductName", ProductName);
+                        if (CategoryID != null)
+                            Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        else
+                            Command.Parameters.AddWithValue("@CategoryID", DBNull.Value);
+                        Connection.Open();
+                        using (SqlDataReader Reader =await Command.ExecuteReaderAsync())
+                        {
+                            if (Reader.HasRows)
+                            {
+                                dtProducts.Load(Reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dtProducts;
+        }
+
+        static public bool IsValidProductFilter(uint ProductID , string ProductName, short? CategoryID)
+        {
+            bool IsValid = false;
+            try
+            {
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    using (SqlCommand Command = new SqlCommand("SP_IsProductMeetTheFilter", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+                        Command.Parameters.AddWithValue("@ProductName", ProductName);
+                        if (CategoryID != null)
+                            Command.Parameters.AddWithValue("@CategoryID", CategoryID);
+                        else
+                            Command.Parameters.AddWithValue("@CategoryID", DBNull.Value);
+                        Command.Parameters.AddWithValue("@ProductID" , (long)ProductID);
+                        Connection.Open();
+                        object Result = Command.ExecuteScalar();
+                        IsValid = (Result != null && int.TryParse(Result.ToString(), out int Temp));
+                            
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return IsValid;
+        }
+
     }
 }

@@ -270,6 +270,52 @@ namespace Business_Layer
             return clsProductData.ListProductsID(ProductName, (short?)CategoryID);
         }
 
+
+        static public List<clsProduct> FilterProducts(string ProductName, string CategoryName)
+        {
+            ushort? CategoryID = clsCategory.Find(CategoryName)?.CategoryID;
+            return clsProduct.FilterProducts(ProductName, (short?)CategoryID);
+        }
+
+        static public List<clsProduct> FilterProducts(string ProductName , short? CategoryID)
+        {
+            DataTable dtProducts = clsProductData.FilterProducts(ProductName, CategoryID);
+            return _ConvertDataTableToList(dtProducts);
+        }
+
+        static public async Task<List<clsProduct>> ListProductsAsync()
+        {
+            DataTable dtProducts = await clsProductData.ListProductsAsync();
+            return await Task.Run(() => { return _ConvertDataTableToList(dtProducts); });
+        }
+
+
+
+
+        
+        static private List<clsProduct> _ConvertDataTableToList(DataTable dtProducts)
+        {
+            object LockObject = new object();
+            List<clsProduct> liProducts = new List<clsProduct>();
+            Parallel.For(0, dtProducts.Rows.Count, (i) =>
+            {
+                DataRow dr = dtProducts.Rows[i];
+                uint ProductID = (uint)(long)dr["ID"];
+                string ProductName = (string)dr["ProductName"];
+                short CategoryID = (short)dr["CategoryID"];
+                string DefaultImagePath = (string)dr["DefaultImagePath"];
+                string UPC = (string)dr["UPC"];
+                uint CreatedUserID = (uint)(long)dr["CreatedUserID"];
+                clsProduct Product = new clsProduct(ProductID, ProductName, (ushort)CategoryID, UPC, DefaultImagePath, CreatedUserID);
+                lock (LockObject)
+                {
+                    liProducts.Add(Product);
+                }
+            }
+            ) ;
+            return liProducts;
+        }
+
         static public bool DeleteProduct(uint ProductID)
         {
             return clsProductData.Delete((int)ProductID);
@@ -278,6 +324,11 @@ namespace Business_Layer
         static public bool DeleteProduct(string UPC)
         {
             return clsProductData.Delete(UPC);
+        }
+
+        static public bool IsValidProductFilter(uint ProductID, string ProductName, short? CategoryID)
+        {
+            return clsProductData.IsValidProductFilter(ProductID, ProductName, CategoryID);
         }
     }
 }

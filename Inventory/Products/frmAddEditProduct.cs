@@ -163,7 +163,7 @@ namespace Inventory.Products
         {
             if(_Mode == enMode.Update)
             {
-                return (_Product.ProductName != ProductName  
+                return (_Product.ProductName.ToLower() != ProductName.ToLower()
                     && clsProduct.IsProductNameUsed(txtProductName.Text));
             }
             else

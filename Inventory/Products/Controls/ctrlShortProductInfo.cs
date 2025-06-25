@@ -34,6 +34,11 @@ namespace Inventory.Products.Controls
             Find(() => { return clsProduct.Find(ProductID); });
         }
 
+        public void Find(clsProduct Product)
+        {
+            Find(()=> { return Product; } );
+        }
+
         public clsProduct Product { get; set; }
 
         void Find(Func<clsProduct> GetProductDelegate)

@@ -16,26 +16,24 @@ namespace Inventory.Products
 
         async void LoadForm()
         {
-            Task<DataTable> GetProductsTask = clsProduct.ListProductsIDAsync();
+            Task<List<clsProduct>> GetProductsTask = clsProduct.ListProductsAsync();
             InitializeComponent();
-            dt = await GetProductsTask;
             Task LoadCategoriesTask = LoadCategoriesComboBox();
-
-
-            ListProducts(dt);
+            liProducts = await GetProductsTask;
+            ListProducts(liProducts);
         }
 
-        DataTable dt = new DataTable();
+        List<clsProduct> liProducts = new List<clsProduct>();
 
         object LockObject = new object();
-         void ListProducts(DataTable dtProducts)
+         void ListProducts(List<clsProduct> liProducts)
         {
             flowLayoutPanel1.Controls.Clear();
             List<ctrlShortProductInfo> li = new List<ctrlShortProductInfo>();
-            Parallel.For(0, dtProducts.Rows.Count, (i) =>
+            Parallel.For(0, liProducts.Count, (i) =>
             {
                 ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
-                ctrl.Find((Convert.ToUInt32(dtProducts.Rows[i]["ID"].ToString())));
+                ctrl.Find(liProducts[i]);
                 ctrl.ContextMenuStrip = contextMenuStrip1;
                 ctrl.OnDeleteProduct += DeleteProduct;
                 lock (LockObject)
@@ -49,10 +47,10 @@ namespace Inventory.Products
 
         async Task LoadCategoriesComboBox()
         {
-            cbCategories.Items.Clear();
-            cbCategories.Items.Add("All");
             DataTable dt = new DataTable();
             Task<DataTable> GetCategoriesTask = clsCategory.ListAsync();
+            cbCategories.Items.Clear();
+            cbCategories.Items.Add("All");
             dt = await GetCategoriesTask;
             foreach(DataRow dr in dt.Rows)
             {
@@ -66,21 +64,36 @@ namespace Inventory.Products
         {
             if(cbCategories.SelectedIndex == 0)
             {
-                dt = clsProduct.ListProductsID(txtProductName.Text, CategoryID: null);
+                liProducts = clsProduct.FilterProducts(txtProductName.Text, CategoryID: null);
             }
             else
             {
-                dt = clsProduct.ListProductsID(txtProductName.Text, cbCategories.Text);
+                liProducts = clsProduct.FilterProducts(txtProductName.Text, cbCategories.Text);
             }
 
-            ListProducts(dt);
+            ListProducts(liProducts);
+        }
+
+        void AddProductToView(uint ProductID)
+        {
+            ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
+            ctrl.Find(ProductID);
+            ctrl.ContextMenuStrip = contextMenuStrip1;
+            ctrl.OnDeleteProduct += DeleteProduct;
+            flowLayoutPanel1.Controls.Add(ctrl);
         }
 
         void OnAddNewProducts(frmAddEditProduct.enMode Mode, uint ProductID)
         {
             if(Mode == frmAddEditProduct.enMode.AddNew)
             {
-                FilterProducts();
+                ushort? CategoryID = null;
+                if(cbCategories.SelectedIndex != 0) 
+                    CategoryID = clsCategory.Find(cbCategories.Text).CategoryID;
+                if(clsProduct.IsValidProductFilter(ProductID,txtProductName.Text , (short?)CategoryID))
+                {
+                    AddProductToView(ProductID);
+                }
             }
         }
 

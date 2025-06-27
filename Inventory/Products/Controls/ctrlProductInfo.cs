@@ -19,7 +19,7 @@ namespace Inventory.Products.Controls
             InitializeComponent();
         }
 
-        public clsProduct _Product = null;
+        public clsProduct Product { get; private set; } = null;
         public string ErrorMessage { get; set; } = "Cannot Find Product"; 
 
 
@@ -51,9 +51,9 @@ namespace Inventory.Products.Controls
         public event EventHandler<onProductChangedEventArgs> onProductChanged;
          void Find(Func<clsProduct> delFindProduct)
         {
-            _Product = delFindProduct?.Invoke();
+            Product = delFindProduct?.Invoke();
 
-            if (_Product != null)
+            if (Product != null)
             {
                 _LoadForm();
                 onProductChanged?.Invoke(this , new onProductChangedEventArgs(true));
@@ -83,11 +83,11 @@ namespace Inventory.Products.Controls
 
         void _LoadForm()
         {
-            lblProductD.Text = _Product.ProductID.ToString();
-            lblCategory.Text = _Product.Category.Name;
-            lblProductName.Text = _Product.ProductName.ToString();
-            lblUPC.Text = _Product.UPC.ToString();
-            ctrlMandatoryPictureBox1.ImageLocation = _Product.DefaultImagePath;
+            lblProductD.Text = Product.ProductID.ToString();
+            lblCategory.Text = Product.Category.Name;
+            lblProductName.Text = Product.ProductName.ToString();
+            lblUPC.Text = Product.UPC.ToString();
+            ctrlMandatoryPictureBox1.ImageLocation = Product.DefaultImagePath;
         }
     }
 }

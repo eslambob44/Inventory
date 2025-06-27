@@ -103,6 +103,12 @@
     <Compile Include="Controls\ctrlMandatoryPictureBox.Designer.cs">
       <DependentUpon>ctrlMandatoryPictureBox.cs</DependentUpon>
     </Compile>
+    <Compile Include="Products\Controls\ctrlProductFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Products\Controls\ctrlProductFilter.Designer.cs">
+      <DependentUpon>ctrlProductFilter.cs</DependentUpon>
+    </Compile>
     <Compile Include="Products\Controls\ctrlProductInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -250,6 +256,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Login\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\Controls\ctrlProductFilter.resx">
+      <DependentUpon>ctrlProductFilter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Products\Controls\ctrlProductInfo.resx">
       <DependentUpon>ctrlProductInfo.cs</DependentUpon>

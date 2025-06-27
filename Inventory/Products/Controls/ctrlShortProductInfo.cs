@@ -126,5 +126,11 @@ namespace Inventory.Products.Controls
             }
 
         }
+
+        private void lblProductName_Click(object sender, EventArgs e)
+        {
+            frmShowProductInfo frm = new frmShowProductInfo(Product.ProductID);
+            frm.ShowDialog();
+        }
     }
 }

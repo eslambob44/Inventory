@@ -56,6 +56,7 @@
             this.ctrlMandatoryPictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.ctrlMandatoryPictureBox1.TabIndex = 0;
             this.ctrlMandatoryPictureBox1.TabStop = false;
+            this.ctrlMandatoryPictureBox1.Click += new System.EventHandler(this.lblProductName_Click);
             // 
             // groupBox1
             // 
@@ -130,6 +131,7 @@
             this.lblProductName.Size = new System.Drawing.Size(29, 20);
             this.lblProductName.TabIndex = 34;
             this.lblProductName.Text = "??";
+            this.lblProductName.Click += new System.EventHandler(this.lblProductName_Click);
             this.lblProductName.MouseEnter += new System.EventHandler(this.lblProductName_MouseEnter);
             this.lblProductName.MouseLeave += new System.EventHandler(this.lblProductName_MouseLeave);
             // 

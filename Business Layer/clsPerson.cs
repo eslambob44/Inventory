@@ -173,11 +173,19 @@ namespace Business_Layer
             return clsPersonData.List();
         }
 
+        string GetNewImagePath(string OldImagePath)
+        {
+            string ImagesPath = ConfigurationManager.AppSettings["ImagesPath"].ToString();
+            OldImagePath = clsIO.CopyImageIntoFolderWithNewUniqueName(OldImagePath, ImagesPath);
+            return OldImagePath;
+        }
+
         private bool _Update()
         {
             if(ImagePath != _OriginalImagePath)
             {
-                _SetImagePath();
+
+                ImagePath = GetNewImagePath(ImagePath);
             }
 
             bool IsUpdated =  clsPersonData.Update((int)ID , NationalNumber, FirstName, SecondName
@@ -202,20 +210,20 @@ namespace Business_Layer
             return IsUpdated;
         }
 
-        void _SetImagePath()
-        {
-            if (ImagePath != null)
-            {
-                Guid guid = Guid.NewGuid();
-                string ImageExtension = Path.GetExtension(ImagePath);
-                string NewImagePath = "C:\\Inventory-Images\\" + guid.ToString() 
-                    + ImageExtension;
-                if (clsIO.CopyFileIntoFolder(ImagePath, NewImagePath))
-                {
-                    ImagePath = NewImagePath;
-                }
-            }
-        }
+        //void _SetImagePath()
+        //{
+        //    if (ImagePath != null)
+        //    {
+        //        Guid guid = Guid.NewGuid();
+        //        string ImageExtension = Path.GetExtension(ImagePath);
+        //        string NewImagePath = "C:\\Inventory-Images\\" + guid.ToString() 
+        //            + ImageExtension;
+        //        if (clsIO.CopyFileIntoFolder(ImagePath, NewImagePath))
+        //        {
+        //            ImagePath = NewImagePath;
+        //        }
+        //    }
+        //}
 
         void _DeleteImage(string ImagePath)
         {
@@ -225,7 +233,7 @@ namespace Business_Layer
         private bool _AddNew()
         {
 
-            _SetImagePath();
+            ImagePath = GetNewImagePath(ImagePath);
 
             uint? ID = clsPersonData.Insert(NationalNumber, FirstName, SecondName, ThirdName
                 , LastName, DateOfBirth.Value, (byte)Gender, Phone, ImagePath);

@@ -126,27 +126,34 @@ namespace Business_Layer
             return clsProductData.IsUPC_Used(UPC);
         }
 
-        bool _SetImagePath()
+        //bool _SetImagePath()
+        //{
+        //    if (DefaultImagePath != null)
+        //    {
+        //        Guid guid = Guid.NewGuid();
+        //        string ImageExtension = Path.GetExtension(DefaultImagePath);
+        //        string NewImagePath = "C:\\Inventory-Images\\" + guid.ToString()
+        //            + ImageExtension;
+        //        if (clsIO.CopyFileIntoFolder(DefaultImagePath, NewImagePath))
+        //        {
+        //            DefaultImagePath = NewImagePath;
+        //            return true;
+        //        }
+        //        else return false;
+        //    }
+        //    return true;
+        //}
+
+        string GetNewImagePath(string OldImagePath)
         {
-            if (DefaultImagePath != null)
-            {
-                Guid guid = Guid.NewGuid();
-                string ImageExtension = Path.GetExtension(DefaultImagePath);
-                string NewImagePath = "C:\\Inventory-Images\\" + guid.ToString()
-                    + ImageExtension;
-                if (clsIO.CopyFileIntoFolder(DefaultImagePath, NewImagePath))
-                {
-                    DefaultImagePath = NewImagePath;
-                    return true;
-                }
-                else return false;
-            }
-            return true;
+            string ImagesPath = ConfigurationManager.AppSettings["ImagesPath"].ToString();
+            OldImagePath = clsIO.CopyImageIntoFolderWithNewUniqueName(OldImagePath, ImagesPath);
+            return OldImagePath;
         }
 
         void _DeleteImage(string ImagePath)
         {
-            Task.Run(() => clsIO.DeleteFile(ImagePath));
+            Task.Run(() => clsIO.DeleteFileAfterTime(ImagePath));
         }
 
         bool _AddNew()
@@ -198,7 +205,7 @@ namespace Business_Layer
         {
             if (DefaultImagePath != _OriginalImagePath)
             {
-                if (!_SetImagePath()) return false;
+                if ((DefaultImagePath = GetNewImagePath(DefaultImagePath))== null) return false;
             }
 
             switch(_Mode)
@@ -342,7 +349,7 @@ namespace Business_Layer
         {
             if( clsProductData.Delete((int)ProductID , out string ImageLocation))
             {
-                Task.Run(() => clsIO.DeleteFile(ImageLocation));
+                Task.Run(() => clsIO.DeleteFileAfterTime(ImageLocation));
                 return true;
             }
             return false;
@@ -356,7 +363,7 @@ namespace Business_Layer
         {
              if(clsProductData.Delete(UPC , out string ImageLocation))
             {
-                Task.Run(() => clsIO.DeleteFile(ImageLocation));
+                Task.Run(() => clsIO.DeleteFileAfterTime(ImageLocation));
                 return true;
             }
              return false;

@@ -3,7 +3,9 @@ using Inventory.Products.Controls;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Threading.Tasks;
+using Utility;
 
 namespace Inventory.Products
 {
@@ -28,21 +30,31 @@ namespace Inventory.Products
         object LockObject = new object();
          void ListProducts(List<clsProduct> liProducts)
         {
+
             flowLayoutPanel1.Controls.Clear();
-            List<ctrlShortProductInfo> li = new List<ctrlShortProductInfo>();
+            List<ctrlShortProductInfo> li = new List<ctrlShortProductInfo>(liProducts.Count);
             Parallel.For(0, liProducts.Count, (i) =>
             {
-                ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
-                ctrl.Find(liProducts[i]);
-                ctrl.ContextMenuStrip = contextMenuStrip1;
-                ctrl.OnDeleteProduct += DeleteProduct;
+                ctrlShortProductInfo ctrl = _PrepareControl(liProducts[i]);
                 lock (LockObject)
                 {
                     li.Add(ctrl);
                 }
             });
+
+            
             flowLayoutPanel1.Controls.AddRange(li.ToArray());
-            lblRecords.Text = "#Records: " + flowLayoutPanel1.Controls.Count;
+            
+        }
+
+
+        ctrlShortProductInfo _PrepareControl(clsProduct Product)
+        {
+            ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
+            ctrl.Find(Product);
+            ctrl.ContextMenuStrip = contextMenuStrip1;
+            ctrl.OnDeleteProduct += DeleteProduct;
+            return ctrl;
         }
 
         async Task LoadCategoriesComboBox()
@@ -62,38 +74,53 @@ namespace Inventory.Products
 
         void FilterProducts()
         {
-            if(cbCategories.SelectedIndex == 0)
-            {
-                liProducts = clsProduct.FilterProducts(txtProductName.Text, CategoryID: null);
-            }
-            else
-            {
-                liProducts = clsProduct.FilterProducts(txtProductName.Text, cbCategories.Text);
-            }
+            
+             ListProducts(liProducts.FindAll(product => 
+             {
+                 return FilterByProductName(product.ProductName) &&
+                 product.Category.Name == ((cbCategories.SelectedIndex != 0) ?
+                 cbCategories.Text : product.Category.Name);
+             }));;
 
-            ListProducts(liProducts);
         }
 
-        void AddProductToView(uint ProductID)
+
+        bool FilterByProductName(string productName)
         {
-            ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
-            ctrl.Find(ProductID);
-            ctrl.ContextMenuStrip = contextMenuStrip1;
-            ctrl.OnDeleteProduct += DeleteProduct;
-            flowLayoutPanel1.Controls.Add(ctrl);
+            return (productName.ToLower().StartsWith(txtProductName.Text.ToLower()) ||
+                    clsMyString.Difference(productName.ToLower(), txtProductName.Text.ToLower()) >= 3);
+
         }
+
+        //void AddProductToView(uint ProductID)
+        //{
+        //    ctrlShortProductInfo ctrl = new ctrlShortProductInfo();
+        //    ctrl.Find(ProductID);
+        //    ctrl.ContextMenuStrip = contextMenuStrip1;
+        //    ctrl.OnDeleteProduct += DeleteProduct;
+        //    flowLayoutPanel1.Controls.Add(ctrl);
+        //}
 
         void OnAddNewProducts(frmAddEditProduct.enMode Mode, uint ProductID)
         {
             if(Mode == frmAddEditProduct.enMode.AddNew)
             {
-                ushort? CategoryID = null;
-                if(cbCategories.SelectedIndex != 0) 
-                    CategoryID = clsCategory.Find(cbCategories.Text).CategoryID;
-                if(clsProduct.IsValidProductFilter(ProductID,txtProductName.Text , (short?)CategoryID))
+                clsProduct Product = clsProduct.Find(ProductID);
+                liProducts.Add(Product);
+                bool IsMeetTheFilter = false;
+                if((IsMeetTheFilter =FilterByProductName(Product.ProductName)))
                 {
-                    AddProductToView(ProductID);
+                    if(cbCategories.SelectedIndex != 0)
+                    {
+                        IsMeetTheFilter &= Product.Category.Name == cbCategories.Text;
+                    }
                 }
+                if (IsMeetTheFilter)
+                {
+                    ctrlShortProductInfo ctrl = _PrepareControl(Product);
+                    flowLayoutPanel1.Controls.Add(ctrl);
+                }
+
             }
         }
 
@@ -130,8 +157,8 @@ namespace Inventory.Products
             if (flowLayoutPanel1.Controls.Contains(ctrl))
             {
                 flowLayoutPanel1.Controls.Remove(ctrl);
+                liProducts.Remove(ctrl.Product);
                 ctrl.Dispose();
-                lblRecords.Text = "#Records: " + flowLayoutPanel1.Controls.Count;
             }
         }
 
@@ -145,6 +172,11 @@ namespace Inventory.Products
         {
             ctrlShortProductInfo ctrl = contextMenuStrip1.SourceControl as ctrlShortProductInfo;
             ctrl.Delete();
+        }
+
+        private void flowLayoutPanel1_ControlAdded(object sender, System.Windows.Forms.ControlEventArgs e)
+        {
+            lblRecords.Text = "#Records: " + flowLayoutPanel1.Controls.Count;
         }
     }
 }

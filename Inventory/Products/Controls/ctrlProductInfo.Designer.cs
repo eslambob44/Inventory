@@ -113,7 +113,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(50, 20);
             this.label4.TabIndex = 35;
-            this.label4.Text = "UCP:";
+            this.label4.Text = "UPC:";
             // 
             // lblProductName
             // 

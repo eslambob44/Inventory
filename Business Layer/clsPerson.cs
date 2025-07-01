@@ -175,7 +175,7 @@ namespace Business_Layer
 
         string GetNewImagePath(string OldImagePath)
         {
-            string ImagesPath = ConfigurationManager.AppSettings["ImagesPath"].ToString();
+            string ImagesPath = ConfigurationManager.AppSettings["Images Path"].ToString();
             OldImagePath = clsIO.CopyImageIntoFolderWithNewUniqueName(OldImagePath, ImagesPath);
             return OldImagePath;
         }

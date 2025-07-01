@@ -146,7 +146,7 @@ namespace Business_Layer
 
         string GetNewImagePath(string OldImagePath)
         {
-            string ImagesPath = ConfigurationManager.AppSettings["ImagesPath"].ToString();
+            string ImagesPath = ConfigurationManager.AppSettings["Images Path"].ToString();
             OldImagePath = clsIO.CopyImageIntoFolderWithNewUniqueName(OldImagePath, ImagesPath);
             return OldImagePath;
         }
@@ -318,7 +318,7 @@ namespace Business_Layer
         static private List<clsProduct> _ConvertDataTableToList(DataTable dtProducts)
         {
             object LockObject = new object();
-            List<clsProduct> liProducts = new List<clsProduct>();
+            List<clsProduct> liProducts = new List<clsProduct>(dtProducts.Rows.Count);
             Parallel.For(0, dtProducts.Rows.Count, (i) =>
             {
                 DataRow dr = dtProducts.Rows[i];

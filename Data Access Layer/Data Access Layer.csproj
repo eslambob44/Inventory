@@ -47,6 +47,7 @@
     <Compile Include="clsPersonData.cs" />
     <Compile Include="clsProductData.cs" />
     <Compile Include="clsSupplierData.cs" />
+    <Compile Include="clsSupplierProductsData.cs" />
     <Compile Include="clsUserData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

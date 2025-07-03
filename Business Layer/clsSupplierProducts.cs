@@ -349,7 +349,7 @@ namespace Business_Layer
         /// list all records asynchronously
         /// </summary>
         /// <returns></returns>
-        async public Task<DataTable> ListAsync()
+        static async public Task<DataTable> ListAsync()
         {
             return await clsSupplierProductsData.ListAsync();
         }

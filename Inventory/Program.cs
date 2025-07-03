@@ -1,6 +1,7 @@
 ﻿using Business_Layer;
 using Inventory.Login;
 using Inventory.Products;
+using Inventory.Supplier_sProduct;
 using Inventory.Suppliers;
 using System;
 using System.Collections.Generic;

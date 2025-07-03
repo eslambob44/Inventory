@@ -33,6 +33,7 @@
             this.inventoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageCategoriesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageSuppliersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageProductsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.peopleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.accountSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -40,7 +41,7 @@
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.manageProductsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageSupplierProductsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -64,7 +65,8 @@
             this.inventoryToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.manageCategoriesToolStripMenuItem,
             this.manageSuppliersToolStripMenuItem,
-            this.manageProductsToolStripMenuItem});
+            this.manageProductsToolStripMenuItem,
+            this.manageSupplierProductsToolStripMenuItem});
             this.inventoryToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("inventoryToolStripMenuItem.Image")));
             this.inventoryToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.inventoryToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
@@ -76,7 +78,7 @@
             // 
             this.manageCategoriesToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageCategoriesToolStripMenuItem.Image")));
             this.manageCategoriesToolStripMenuItem.Name = "manageCategoriesToolStripMenuItem";
-            this.manageCategoriesToolStripMenuItem.Size = new System.Drawing.Size(314, 70);
+            this.manageCategoriesToolStripMenuItem.Size = new System.Drawing.Size(377, 70);
             this.manageCategoriesToolStripMenuItem.Text = "Manage Categories";
             this.manageCategoriesToolStripMenuItem.Click += new System.EventHandler(this.manageCategoriesToolStripMenuItem_Click);
             // 
@@ -84,9 +86,17 @@
             // 
             this.manageSuppliersToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageSuppliersToolStripMenuItem.Image")));
             this.manageSuppliersToolStripMenuItem.Name = "manageSuppliersToolStripMenuItem";
-            this.manageSuppliersToolStripMenuItem.Size = new System.Drawing.Size(314, 70);
+            this.manageSuppliersToolStripMenuItem.Size = new System.Drawing.Size(377, 70);
             this.manageSuppliersToolStripMenuItem.Text = "Manage Suppliers";
             this.manageSuppliersToolStripMenuItem.Click += new System.EventHandler(this.manageSuppliersToolStripMenuItem_Click);
+            // 
+            // manageProductsToolStripMenuItem
+            // 
+            this.manageProductsToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageProductsToolStripMenuItem.Image")));
+            this.manageProductsToolStripMenuItem.Name = "manageProductsToolStripMenuItem";
+            this.manageProductsToolStripMenuItem.Size = new System.Drawing.Size(377, 70);
+            this.manageProductsToolStripMenuItem.Text = "Manage Products";
+            this.manageProductsToolStripMenuItem.Click += new System.EventHandler(this.manageProductsToolStripMenuItem_Click);
             // 
             // peopleToolStripMenuItem
             // 
@@ -154,13 +164,13 @@
             this.signOutToolStripMenuItem.Text = "Sign Out";
             this.signOutToolStripMenuItem.Click += new System.EventHandler(this.signOutToolStripMenuItem_Click);
             // 
-            // manageProductsToolStripMenuItem
+            // manageSupplierProductsToolStripMenuItem
             // 
-            this.manageProductsToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageProductsToolStripMenuItem.Image")));
-            this.manageProductsToolStripMenuItem.Name = "manageProductsToolStripMenuItem";
-            this.manageProductsToolStripMenuItem.Size = new System.Drawing.Size(314, 70);
-            this.manageProductsToolStripMenuItem.Text = "Manage Products";
-            this.manageProductsToolStripMenuItem.Click += new System.EventHandler(this.manageProductsToolStripMenuItem_Click);
+            this.manageSupplierProductsToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("manageSupplierProductsToolStripMenuItem.Image")));
+            this.manageSupplierProductsToolStripMenuItem.Name = "manageSupplierProductsToolStripMenuItem";
+            this.manageSupplierProductsToolStripMenuItem.Size = new System.Drawing.Size(377, 70);
+            this.manageSupplierProductsToolStripMenuItem.Text = "Manage Supplier\'Products";
+            this.manageSupplierProductsToolStripMenuItem.Click += new System.EventHandler(this.manageSupplierProductsToolStripMenuItem_Click);
             // 
             // frmMain
             // 
@@ -200,5 +210,6 @@
         private System.Windows.Forms.ToolStripMenuItem manageCategoriesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem manageSuppliersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem manageProductsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem manageSupplierProductsToolStripMenuItem;
     }
 }

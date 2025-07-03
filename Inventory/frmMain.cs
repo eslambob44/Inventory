@@ -2,6 +2,7 @@
 using Inventory.Categories;
 using Inventory.People;
 using Inventory.Products;
+using Inventory.Supplier_sProduct;
 using Inventory.Suppliers;
 using Inventory.Users;
 using Inventory.Util;
@@ -74,6 +75,12 @@ namespace Inventory
         private void manageProductsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManageProducts frm = new frmManageProducts();
+            frm.Show();
+        }
+
+        private void manageSupplierProductsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmSupplire_sProduct frm = new frmSupplire_sProduct();  
             frm.Show();
         }
     }

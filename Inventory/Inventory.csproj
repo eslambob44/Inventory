@@ -139,6 +139,12 @@
     <Compile Include="Products\frmShowProductInfo.Designer.cs">
       <DependentUpon>frmShowProductInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Supplier%27sProduct\frmAddEditSupplier%27sProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Supplier%27sProduct\frmAddEditSupplier%27sProduct.Designer.cs">
+      <DependentUpon>frmAddEditSupplier%27sProduct.cs</DependentUpon>
+    </Compile>
     <Compile Include="Supplier%27sProduct\frmSupplire%27sProduct.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -280,6 +286,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Products\frmShowProductInfo.resx">
       <DependentUpon>frmShowProductInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Supplier%27sProduct\frmAddEditSupplier%27sProduct.resx">
+      <DependentUpon>frmAddEditSupplier%27sProduct.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Supplier%27sProduct\frmSupplire%27sProduct.resx">
       <DependentUpon>frmSupplire%27sProduct.cs</DependentUpon>

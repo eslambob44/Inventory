@@ -36,7 +36,9 @@
             this.btnAddProduct = new System.Windows.Forms.Button();
             this.btnFind = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // ctrlProductInfo1
@@ -53,17 +55,18 @@
             // 
             // txtFilter
             // 
-            this.txtFilter.Location = new System.Drawing.Point(221, 21);
+            this.txtFilter.Location = new System.Drawing.Point(218, 4);
             this.txtFilter.Name = "txtFilter";
             this.txtFilter.Size = new System.Drawing.Size(204, 29);
             this.txtFilter.TabIndex = 1;
             this.txtFilter.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.Int;
+            this.txtFilter.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilter_KeyPress);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label1.Location = new System.Drawing.Point(6, 25);
+            this.label1.Location = new System.Drawing.Point(3, 8);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(82, 20);
             this.label1.TabIndex = 32;
@@ -77,7 +80,7 @@
             "Product ID",
             "Product Name",
             "UPC"});
-            this.cbFilter.Location = new System.Drawing.Point(94, 21);
+            this.cbFilter.Location = new System.Drawing.Point(91, 4);
             this.cbFilter.Name = "cbFilter";
             this.cbFilter.Size = new System.Drawing.Size(121, 29);
             this.cbFilter.TabIndex = 33;
@@ -87,7 +90,7 @@
             // 
             this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddProduct.Image = ((System.Drawing.Image)(resources.GetObject("btnAddProduct.Image")));
-            this.btnAddProduct.Location = new System.Drawing.Point(531, 21);
+            this.btnAddProduct.Location = new System.Drawing.Point(528, 4);
             this.btnAddProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddProduct.Name = "btnAddProduct";
             this.btnAddProduct.Size = new System.Drawing.Size(51, 30);
@@ -98,7 +101,7 @@
             // btnFind
             // 
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFind.Location = new System.Drawing.Point(431, 21);
+            this.btnFind.Location = new System.Drawing.Point(428, 4);
             this.btnFind.Name = "btnFind";
             this.btnFind.Size = new System.Drawing.Size(94, 30);
             this.btnFind.TabIndex = 34;
@@ -108,12 +111,8 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.btnAddProduct);
             this.groupBox1.Controls.Add(this.ctrlProductInfo1);
-            this.groupBox1.Controls.Add(this.btnFind);
-            this.groupBox1.Controls.Add(this.txtFilter);
-            this.groupBox1.Controls.Add(this.cbFilter);
-            this.groupBox1.Controls.Add(this.label1);
+            this.groupBox1.Controls.Add(this.panel1);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
@@ -121,6 +120,18 @@
             this.groupBox1.TabIndex = 36;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Product Filter";
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.btnAddProduct);
+            this.panel1.Controls.Add(this.btnFind);
+            this.panel1.Controls.Add(this.txtFilter);
+            this.panel1.Controls.Add(this.cbFilter);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Location = new System.Drawing.Point(6, 20);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(633, 47);
+            this.panel1.TabIndex = 36;
             // 
             // ctrlProductFilter
             // 
@@ -131,7 +142,8 @@
             this.Size = new System.Drawing.Size(652, 263);
             this.Load += new System.EventHandler(this.ctrlProductFilter_Load);
             this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -145,5 +157,6 @@
         private System.Windows.Forms.Button btnAddProduct;
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.Panel panel1;
     }
 }

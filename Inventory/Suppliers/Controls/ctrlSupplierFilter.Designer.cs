@@ -38,8 +38,10 @@
             this.txtFind = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // ctrlShowSupplierInfo1
@@ -59,7 +61,7 @@
             // 
             this.btnAddPerson.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddPerson.Image = ((System.Drawing.Image)(resources.GetObject("btnAddPerson.Image")));
-            this.btnAddPerson.Location = new System.Drawing.Point(619, 31);
+            this.btnAddPerson.Location = new System.Drawing.Point(607, 6);
             this.btnAddPerson.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddPerson.Name = "btnAddPerson";
             this.btnAddPerson.Size = new System.Drawing.Size(51, 30);
@@ -71,7 +73,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(9, 36);
+            this.label1.Location = new System.Drawing.Point(3, 11);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(70, 21);
             this.label1.TabIndex = 19;
@@ -84,7 +86,7 @@
             this.cbFind.Items.AddRange(new object[] {
             "Supplier Name",
             "Supplier ID"});
-            this.cbFind.Location = new System.Drawing.Point(107, 32);
+            this.cbFind.Location = new System.Drawing.Point(95, 7);
             this.cbFind.Name = "cbFind";
             this.cbFind.Size = new System.Drawing.Size(163, 29);
             this.cbFind.TabIndex = 0;
@@ -93,7 +95,7 @@
             // btnFind
             // 
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFind.Location = new System.Drawing.Point(519, 31);
+            this.btnFind.Location = new System.Drawing.Point(507, 6);
             this.btnFind.Name = "btnFind";
             this.btnFind.Size = new System.Drawing.Size(94, 30);
             this.btnFind.TabIndex = 2;
@@ -103,7 +105,7 @@
             // 
             // txtFind
             // 
-            this.txtFind.Location = new System.Drawing.Point(287, 32);
+            this.txtFind.Location = new System.Drawing.Point(275, 7);
             this.txtFind.Name = "txtFind";
             this.txtFind.Size = new System.Drawing.Size(226, 29);
             this.txtFind.TabIndex = 1;
@@ -113,11 +115,7 @@
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.ctrlShowSupplierInfo1);
-            this.groupBox1.Controls.Add(this.btnAddPerson);
-            this.groupBox1.Controls.Add(this.label1);
-            this.groupBox1.Controls.Add(this.txtFind);
-            this.groupBox1.Controls.Add(this.cbFind);
-            this.groupBox1.Controls.Add(this.btnFind);
+            this.groupBox1.Controls.Add(this.panel1);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
@@ -130,6 +128,19 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // panel1
+            // 
+            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.panel1.Controls.Add(this.btnAddPerson);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.txtFind);
+            this.panel1.Controls.Add(this.cbFind);
+            this.panel1.Controls.Add(this.btnFind);
+            this.panel1.Location = new System.Drawing.Point(6, 25);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(732, 46);
+            this.panel1.TabIndex = 20;
+            // 
             // ctrlSupplierFilter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
@@ -139,8 +150,9 @@
             this.Name = "ctrlSupplierFilter";
             this.Size = new System.Drawing.Size(749, 209);
             this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -155,5 +167,6 @@
         private System.Windows.Forms.TextBox txtFind;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Panel panel1;
     }
 }

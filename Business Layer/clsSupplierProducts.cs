@@ -29,6 +29,10 @@ namespace Business_Layer
         public string ImagePath { get;set;}
         
         public short? LowStockThreshold { get; set; }
+
+        /// <summary>
+        /// This field is automatically set
+        /// </summary>
         public DateTime InitialDate { get; private set; }
 
         /// <summary>

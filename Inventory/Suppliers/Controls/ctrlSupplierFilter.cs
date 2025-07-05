@@ -30,6 +30,18 @@ namespace Inventory.Suppliers.Controls
             }
         }
 
+        public bool FilterEnabled
+        {
+            get
+            {
+                return panel1.Enabled;
+            }
+            set
+            {
+                panel1.Enabled = value;
+            }
+        }
+
         public clsSupplier Supplier
         {
             get
@@ -42,6 +54,14 @@ namespace Inventory.Suppliers.Controls
         {
             txtFind.Text = SupplierID.ToString();
             cbFind.SelectedIndex = (int)enFind.SupplierID;
+            btnFind.PerformClick();
+        }
+
+
+        public void Find(uint SupplierID)
+        {
+            cbFind.SelectedIndex = (int)enFind.SupplierID;
+            txtFind.Text = SupplierID.ToString();
             btnFind.PerformClick();
         }
 

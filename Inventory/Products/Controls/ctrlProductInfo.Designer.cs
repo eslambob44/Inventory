@@ -62,6 +62,7 @@
             this.groupBox1.Size = new System.Drawing.Size(634, 190);
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Product Info";
             // 
             // lblCategory
             // 

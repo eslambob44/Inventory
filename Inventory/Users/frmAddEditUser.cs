@@ -36,6 +36,7 @@ namespace Inventory.Users
         void _LoadUpdateForm()
         {
             lblTitle.Text = "Update User";
+            this.Text = "Update User";
             ctrlPersonFilter1.FindPerson(_User.PersonID.Value);
             ctrlPersonFilter1.FilterEnabled = false;
             lblUserID.Text = _User.UserID.ToString();

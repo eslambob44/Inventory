@@ -315,7 +315,7 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.tabControl1);
             this.Name = "frmAddEditUser";
-            this.Text = "frmAddEditUser";
+            this.Text = "Add User";
             this.Load += new System.EventHandler(this.frmAddEditUser_Load);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.tpPersonalInfo.ResumeLayout(false);

@@ -170,5 +170,12 @@ namespace Inventory.Supplier_sProduct
             frmSupplierInfo frm = new frmSupplierInfo(SupplierID);
             frm.ShowDialog();
         }
+
+        private void showSuppliers_ProductInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int ID = GetID();
+            frmSupplier_sProductInfo frm = new frmSupplier_sProductInfo((uint)ID);
+            frm.ShowDialog();
+        }
     }
 }

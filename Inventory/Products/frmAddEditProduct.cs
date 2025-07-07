@@ -78,6 +78,7 @@ namespace Inventory.Products
         void _LoadUpdatedFormTitle()
         {
             lblFormName.Text = "Update Product";
+
             this.Text = lblFormName.Text;
         }
 

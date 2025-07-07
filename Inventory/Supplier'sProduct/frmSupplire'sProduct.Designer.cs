@@ -1,4 +1,6 @@
-﻿namespace Inventory.Supplier_sProduct
+﻿using System.Runtime.CompilerServices;
+
+namespace Inventory.Supplier_sProduct
 {
     partial class frmSupplire_sProduct
     {
@@ -93,6 +95,7 @@
             this.showSuppliers_ProductInfoToolStripMenuItem.Name = "showSuppliers_ProductInfoToolStripMenuItem";
             this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
             this.showSuppliers_ProductInfoToolStripMenuItem.Text = "Show Details";
+            this.showSuppliers_ProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showSuppliers_ProductInfoToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
@@ -266,7 +269,7 @@
             this.Controls.Add(this.txtFilter);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmSupplire_sProduct";
-            this.Text = "frmSupplire_sProduct";
+            this.Text = "Manage Supplir\'s Product";
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -285,7 +288,7 @@
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblRecords;
-        private Controls.ctrlTextBoxFilter txtFilter;
+        private Inventory.Controls.ctrlTextBoxFilter txtFilter;
         private System.Windows.Forms.Button btnAddProduct;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem showSuppliers_ProductInfoToolStripMenuItem;

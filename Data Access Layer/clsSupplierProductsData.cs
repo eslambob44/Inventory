@@ -466,7 +466,7 @@ namespace Data_Access_Layer
             {
                 using(SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    using(SqlCommand Command = new SqlCommand("SP_CalculateNumberOfProductInTheInventory" , Connection))
+                    using(SqlCommand Command = new SqlCommand("SP_CalculateNumberOfProductInTheInventory", Connection))
                     {
                         Command.CommandType= CommandType.StoredProcedure;
                         Command.Parameters.AddWithValue("@ID" , ID);

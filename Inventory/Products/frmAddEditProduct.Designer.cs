@@ -297,7 +297,7 @@
             this.Controls.Add(this.label10);
             this.Controls.Add(this.panel1);
             this.Name = "frmAddEditProduct";
-            this.Text = "Add/Edit Product";
+            this.Text = "Add Product";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.panel1.ResumeLayout(false);

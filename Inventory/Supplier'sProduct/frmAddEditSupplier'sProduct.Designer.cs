@@ -463,11 +463,11 @@
         private System.Windows.Forms.Button btnPrevious;
         private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.TabPage tabPage3;
-        private Controls.ctrlTextBoxValidate txtLowStockThreshold;
+        private Inventory.Controls.ctrlTextBoxValidate txtLowStockThreshold;
         private System.Windows.Forms.Label label3;
-        private Controls.ctrlTextBoxValidate txtInitialStockQuantity;
+        private Inventory.Controls.ctrlTextBoxValidate txtInitialStockQuantity;
         private System.Windows.Forms.Label label2;
-        private Controls.ctrlTextBoxValidate txtUnitPrice;
+        private Inventory.Controls.ctrlTextBoxValidate txtUnitPrice;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblID;
         private System.Windows.Forms.Label lblFullName;

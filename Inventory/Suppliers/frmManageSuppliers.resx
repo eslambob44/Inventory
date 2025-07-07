@@ -158,7 +158,7 @@
   <data name="addNewPersonToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAACSZJREFUWEetlQdUVFcax58wFFlUVhMsgcQ1K24UUTGoIFaqFLFLHxiao3SQjjD0
+        vQAADr0BR/uQrQAACSZJREFUWEetlQdUVFcax58wFFlUVhMsgcQ1K24UUTGoIFaqFLFLHxiao3SQjjD0
         GTqCoAQFkYOKBWmigkMXRFyNSzQHY2wcmohYMljIf+97lgCO7p7s3nN+5933zZvv/3/fd++7FICPkNYP
         GoWUXiCDnGGQ9rRtsclKbgeeKTpmQmEDD1M2hA3PZMe//M45KWNl4H41dtYJKqpSSGW1tojNPRaxwbHi
         E9ZHUJPMIryn2mS//iv/CsYntkFqYwLGaXtAYoUnJHT8IWkQjq9tBMOmMXne/Oo66kDbZbG5xyI2+P6N
@@ -229,7 +229,7 @@
   <data name="btnAddPerson.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAACSZJREFUWEetlQdUVFcax58wFFlUVhMsgcQ1K24UUTGoIFaqFLFLHxiao3SQjjD0
+        vQAADr0BR/uQrQAACSZJREFUWEetlQdUVFcax58wFFlUVhMsgcQ1K24UUTGoIFaqFLFLHxiao3SQjjD0
         GTqCoAQFkYOKBWmigkMXRFyNSzQHY2wcmohYMljIf+97lgCO7p7s3nN+5933zZvv/3/fd++7FICPkNYP
         GoWUXiCDnGGQ9rRtsclKbgeeKTpmQmEDD1M2hA3PZMe//M45KWNl4H41dtYJKqpSSGW1tojNPRaxwbHi
         E9ZHUJPMIryn2mS//iv/CsYntkFqYwLGaXtAYoUnJHT8IWkQjq9tBMOmMXne/Oo66kDbZbG5xyI2+P6N

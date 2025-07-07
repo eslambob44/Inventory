@@ -1,4 +1,6 @@
 ﻿using Business_Layer;
+using Inventory.Products;
+using Inventory.Suppliers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +21,8 @@ namespace Inventory.Supplier_sProduct
             LoadAsync();
         }
 
+        string _FilterValue = null;
+
         DataTable _dtProducts;
 
         DataTable dtProducts
@@ -35,6 +39,7 @@ namespace Inventory.Supplier_sProduct
         {
             dgvProducts.DataSource = dvProducts;
             lblRecords.Text = "#Records: "+dvProducts.Count.ToString();
+            ApplyFilter(_Filter, _FilterValue, dvProducts, cbFilter.Text);
         }
 
         async Task LoadCategories()
@@ -56,9 +61,8 @@ namespace Inventory.Supplier_sProduct
         {
             Task<DataTable> TaskProducts = clsSupplierProducts.ListAsync();
             InitializeComponent();
-            
-            Task TaskCategories = LoadCategories();
             dtProducts = await TaskProducts;
+            Task TaskCategories = LoadCategories();
             cbFilter.SelectedIndex = 0;
 
 
@@ -93,20 +97,78 @@ namespace Inventory.Supplier_sProduct
                         txtFilter.ValidateType = Inventory.Controls.ctrlTextBoxValidate.enValidate.String;
                     txtFilter.Visible=true; break;
             }
-
-            ApplyFilter(_Filter, "", dtProducts.DefaultView);
+            _FilterValue = null;
+            ApplyFilter(_Filter, _FilterValue, dtProducts.DefaultView);
 
 
         }
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            ApplyFilter(_Filter,txtFilter.Text , dtProducts.DefaultView , cbFilter.Text);
+            _FilterValue = txtFilter.Text;
+            ApplyFilter(_Filter,_FilterValue , dtProducts.DefaultView , cbFilter.Text);
         }
 
         private void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ApplyFilter(_Filter, cbCategory.Text, dtProducts.DefaultView, cbFilter.Text);
+            _FilterValue = cbCategory.Text;
+            ApplyFilter(_Filter, _FilterValue, dtProducts.DefaultView, cbFilter.Text);
+        }
+
+        private void btnAddProduct_Click(object sender, EventArgs e)
+        {
+            frmAddEditSupplier_sProduct frm = new frmAddEditSupplier_sProduct();
+            frm.ShowDialog();
+            dtProducts = clsSupplierProducts.List();
+        }
+
+        int GetID()
+        {
+            return Convert.ToInt32(dgvProducts.SelectedRows[0].Cells["ID"].Value);
+        }
+
+        private void editProductToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int ID = GetID();
+            frmAddEditSupplier_sProduct frm = new frmAddEditSupplier_sProduct((uint)ID);
+            frm.ShowDialog();
+            dtProducts = clsSupplierProducts.List();
+        }
+
+        private void deleteProductToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int ID = GetID();
+           if(MessageBox.Show("Are you sure you want to delete this product?" , "Confirm",
+                MessageBoxButtons.YesNo , MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                if (clsSupplierProducts.Delete((uint)ID))
+                {
+                    MessageBox.Show("Product Deleted Successfully" , "",
+                        MessageBoxButtons.OK , MessageBoxIcon.Information);
+                    dtProducts = clsSupplierProducts.List();
+                }
+                else
+                {
+                    MessageBox.Show("Failed To Delete Product" , "",
+                        MessageBoxButtons.OK,MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void showProductInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint ProductID = Convert.ToUInt32
+                (dgvProducts.SelectedRows[0].Cells["Product ID"].Value);
+            frmShowProductInfo frm = new frmShowProductInfo(ProductID);
+            frm.ShowDialog();
+        }
+
+        private void showSupplierInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            uint SupplierID = Convert.ToUInt32
+                (dgvProducts.SelectedRows[0].Cells["Supplier ID"].Value);
+            frmSupplierInfo frm = new frmSupplierInfo(SupplierID);
+            frm.ShowDialog();
         }
     }
 }

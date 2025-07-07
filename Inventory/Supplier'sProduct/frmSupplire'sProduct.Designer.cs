@@ -28,8 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSupplire_sProduct));
             this.dgvProducts = new System.Windows.Forms.DataGridView();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.showSuppliers_ProductInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
+            this.editProductToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deleteProductToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
+            this.showProductInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.showSupplierInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
@@ -38,7 +47,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblRecords = new System.Windows.Forms.Label();
             this.txtFilter = new Inventory.Controls.ctrlTextBoxFilter();
+            this.btnAddProduct = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
+            this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -51,6 +62,7 @@
             this.dgvProducts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.dgvProducts.BackgroundColor = System.Drawing.Color.White;
             this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvProducts.ContextMenuStrip = this.contextMenuStrip1;
             this.dgvProducts.Location = new System.Drawing.Point(13, 225);
             this.dgvProducts.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.dgvProducts.MultiSelect = false;
@@ -60,6 +72,69 @@
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvProducts.Size = new System.Drawing.Size(1708, 503);
             this.dgvProducts.TabIndex = 10;
+            // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.showSuppliers_ProductInfoToolStripMenuItem,
+            this.toolStripMenuItem1,
+            this.editProductToolStripMenuItem,
+            this.deleteProductToolStripMenuItem,
+            this.toolStripMenuItem2,
+            this.showProductInfoToolStripMenuItem,
+            this.showSupplierInfoToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(190, 206);
+            // 
+            // showSuppliers_ProductInfoToolStripMenuItem
+            // 
+            this.showSuppliers_ProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSuppliers_ProductInfoToolStripMenuItem.Image")));
+            this.showSuppliers_ProductInfoToolStripMenuItem.Name = "showSuppliers_ProductInfoToolStripMenuItem";
+            this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showSuppliers_ProductInfoToolStripMenuItem.Text = "Show Details";
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(186, 6);
+            // 
+            // editProductToolStripMenuItem
+            // 
+            this.editProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("editProductToolStripMenuItem.Image")));
+            this.editProductToolStripMenuItem.Name = "editProductToolStripMenuItem";
+            this.editProductToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.editProductToolStripMenuItem.Text = "Edit Product";
+            this.editProductToolStripMenuItem.Click += new System.EventHandler(this.editProductToolStripMenuItem_Click);
+            // 
+            // deleteProductToolStripMenuItem
+            // 
+            this.deleteProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("deleteProductToolStripMenuItem.Image")));
+            this.deleteProductToolStripMenuItem.Name = "deleteProductToolStripMenuItem";
+            this.deleteProductToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.deleteProductToolStripMenuItem.Text = "Delete Product";
+            this.deleteProductToolStripMenuItem.Click += new System.EventHandler(this.deleteProductToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(186, 6);
+            // 
+            // showProductInfoToolStripMenuItem
+            // 
+            this.showProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showProductInfoToolStripMenuItem.Image")));
+            this.showProductInfoToolStripMenuItem.Name = "showProductInfoToolStripMenuItem";
+            this.showProductInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showProductInfoToolStripMenuItem.Text = "Show Product Info";
+            this.showProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showProductInfoToolStripMenuItem_Click);
+            // 
+            // showSupplierInfoToolStripMenuItem
+            // 
+            this.showSupplierInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSupplierInfoToolStripMenuItem.Image")));
+            this.showSupplierInfoToolStripMenuItem.Name = "showSupplierInfoToolStripMenuItem";
+            this.showSupplierInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showSupplierInfoToolStripMenuItem.Text = "Show Supplier Info";
+            this.showSupplierInfoToolStripMenuItem.Click += new System.EventHandler(this.showSupplierInfoToolStripMenuItem_Click);
             // 
             // pictureBox1
             // 
@@ -162,11 +237,24 @@
             this.txtFilter.Visible = false;
             this.txtFilter.TextChanged += new System.EventHandler(this.txtFilter_TextChanged);
             // 
+            // btnAddProduct
+            // 
+            this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddProduct.Image = ((System.Drawing.Image)(resources.GetObject("btnAddProduct.Image")));
+            this.btnAddProduct.Location = new System.Drawing.Point(1655, 159);
+            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnAddProduct.Name = "btnAddProduct";
+            this.btnAddProduct.Size = new System.Drawing.Size(66, 61);
+            this.btnAddProduct.TabIndex = 31;
+            this.btnAddProduct.UseVisualStyleBackColor = true;
+            this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
+            // 
             // frmSupplire_sProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1742, 808);
+            this.Controls.Add(this.btnAddProduct);
             this.Controls.Add(this.lblRecords);
             this.Controls.Add(this.cbFilter);
             this.Controls.Add(this.label2);
@@ -180,6 +268,7 @@
             this.Name = "frmSupplire_sProduct";
             this.Text = "frmSupplire_sProduct";
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -197,5 +286,14 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblRecords;
         private Controls.ctrlTextBoxFilter txtFilter;
+        private System.Windows.Forms.Button btnAddProduct;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem showSuppliers_ProductInfoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem editProductToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deleteProductToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
+        private System.Windows.Forms.ToolStripMenuItem showProductInfoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem showSupplierInfoToolStripMenuItem;
     }
 }

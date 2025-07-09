@@ -4,7 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using Utility;
 
 namespace Inventory.Products
@@ -18,24 +20,24 @@ namespace Inventory.Products
 
         async void LoadForm()
         {
-            Task<List<clsProduct>> GetProductsTask = clsProduct.ListProductsAsync();
+            Task<HashSet<clsProduct>> GetProductsTask = clsProduct.ListProductsAsync();
             InitializeComponent();
             Task LoadCategoriesTask = LoadCategoriesComboBox();
             liProducts = await GetProductsTask;
             ListProducts(liProducts);
         }
 
-        List<clsProduct> liProducts = new List<clsProduct>();
+        HashSet<clsProduct> liProducts = new HashSet<clsProduct>();
 
         object LockObject = new object();
-         void ListProducts(List<clsProduct> liProducts)
+         void ListProducts(IEnumerable<clsProduct> liProducts)
         {
 
             flowLayoutPanel1.Controls.Clear();
-            List<ctrlShortProductInfo> li = new List<ctrlShortProductInfo>(liProducts.Count);
-            Parallel.For(0, liProducts.Count, (i) =>
+            HashSet<ctrlShortProductInfo> li = new HashSet<ctrlShortProductInfo>(liProducts.Count());
+            Parallel.ForEach( liProducts, (product) =>
             {
-                ctrlShortProductInfo ctrl = _PrepareControl(liProducts[i]);
+                ctrlShortProductInfo ctrl = _PrepareControl(product);
                 lock (LockObject)
                 {
                     li.Add(ctrl);
@@ -69,18 +71,21 @@ namespace Inventory.Products
                 cbCategories.Items.Add(dr["Category"].ToString());
             }
             cbCategories.SelectedIndex = 0;
+            
         }
+
+        
 
 
         void FilterProducts()
         {
             
-             ListProducts(liProducts.FindAll(product => 
+            ListProducts(liProducts.Where(product => 
              {
                  return FilterByProductName(product.ProductName) &&
                  product.Category.Name == ((cbCategories.SelectedIndex != 0) ?
                  cbCategories.Text : product.Category.Name);
-             }));;
+             }).Select(product =>product).ToHashSet());;
 
         }
 

@@ -283,7 +283,7 @@ namespace Business_Layer
         /// <param name="ProductName">Product Name</param>
         /// <param name="CategoryName">Category Name if null or not found it will get all categories</param>
         /// <returns></returns>
-        static public List<clsProduct> FilterProducts(string ProductName, string CategoryName)
+        static public HashSet<clsProduct> FilterProducts(string ProductName, string CategoryName)
         {
             ushort? CategoryID = clsCategory.Find(CategoryName)?.CategoryID;
             return clsProduct.FilterProducts(ProductName, (short?)CategoryID);
@@ -294,7 +294,7 @@ namespace Business_Layer
         /// <param name="ProductName">Product Name</param>
         /// <param name="CategoryID"> Category ID And If Null It Will Get All Categories</param>
         /// <returns></returns>
-        static public List<clsProduct> FilterProducts(string ProductName , short? CategoryID)
+        static public HashSet<clsProduct> FilterProducts(string ProductName , short? CategoryID)
         {
             DataTable dtProducts = clsProductData.FilterProducts(ProductName, CategoryID);
             return _ConvertDataTableToList(dtProducts);
@@ -305,7 +305,7 @@ namespace Business_Layer
         /// Get list of products asynchronously
         /// </summary>
         /// <returns></returns>
-        static public async Task<List<clsProduct>> ListProductsAsync()
+        static public async Task<HashSet<clsProduct>> ListProductsAsync()
         {
             DataTable dtProducts = await clsProductData.ListProductsAsync();
             return await Task.Run(() => { return _ConvertDataTableToList(dtProducts); });
@@ -315,10 +315,10 @@ namespace Business_Layer
 
 
         
-        static private List<clsProduct> _ConvertDataTableToList(DataTable dtProducts)
+        static private HashSet<clsProduct> _ConvertDataTableToList(DataTable dtProducts)
         {
             object LockObject = new object();
-            List<clsProduct> liProducts = new List<clsProduct>(dtProducts.Rows.Count);
+            HashSet<clsProduct> liProducts = new HashSet<clsProduct>(dtProducts.Rows.Count);
             Parallel.For(0, dtProducts.Rows.Count, (i) =>
             {
                 DataRow dr = dtProducts.Rows[i];

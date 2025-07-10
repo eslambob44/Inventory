@@ -177,5 +177,13 @@ namespace Inventory.Supplier_sProduct
             frmSupplier_sProductInfo frm = new frmSupplier_sProductInfo((uint)ID);
             frm.ShowDialog();
         }
+
+        private void stockTransactionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int ID = GetID();
+            frmStockTransaction frm = new frmStockTransaction((uint)ID);
+            frm.ShowDialog();
+            dtProducts = clsSupplierProducts.List();
+        }
     }
 }

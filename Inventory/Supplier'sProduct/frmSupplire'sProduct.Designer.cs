@@ -50,6 +50,8 @@ namespace Inventory.Supplier_sProduct
             this.lblRecords = new System.Windows.Forms.Label();
             this.txtFilter = new Inventory.Controls.ctrlTextBoxFilter();
             this.btnAddProduct = new System.Windows.Forms.Button();
+            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
+            this.stockTransactionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -85,28 +87,30 @@ namespace Inventory.Supplier_sProduct
             this.deleteProductToolStripMenuItem,
             this.toolStripMenuItem2,
             this.showProductInfoToolStripMenuItem,
-            this.showSupplierInfoToolStripMenuItem});
+            this.showSupplierInfoToolStripMenuItem,
+            this.toolStripMenuItem3,
+            this.stockTransactionToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(190, 206);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(197, 272);
             // 
             // showSuppliers_ProductInfoToolStripMenuItem
             // 
             this.showSuppliers_ProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSuppliers_ProductInfoToolStripMenuItem.Image")));
             this.showSuppliers_ProductInfoToolStripMenuItem.Name = "showSuppliers_ProductInfoToolStripMenuItem";
-            this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
             this.showSuppliers_ProductInfoToolStripMenuItem.Text = "Show Details";
             this.showSuppliers_ProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showSuppliers_ProductInfoToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(186, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(193, 6);
             // 
             // editProductToolStripMenuItem
             // 
             this.editProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("editProductToolStripMenuItem.Image")));
             this.editProductToolStripMenuItem.Name = "editProductToolStripMenuItem";
-            this.editProductToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.editProductToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
             this.editProductToolStripMenuItem.Text = "Edit Product";
             this.editProductToolStripMenuItem.Click += new System.EventHandler(this.editProductToolStripMenuItem_Click);
             // 
@@ -114,20 +118,20 @@ namespace Inventory.Supplier_sProduct
             // 
             this.deleteProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("deleteProductToolStripMenuItem.Image")));
             this.deleteProductToolStripMenuItem.Name = "deleteProductToolStripMenuItem";
-            this.deleteProductToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.deleteProductToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
             this.deleteProductToolStripMenuItem.Text = "Delete Product";
             this.deleteProductToolStripMenuItem.Click += new System.EventHandler(this.deleteProductToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(186, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(193, 6);
             // 
             // showProductInfoToolStripMenuItem
             // 
             this.showProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showProductInfoToolStripMenuItem.Image")));
             this.showProductInfoToolStripMenuItem.Name = "showProductInfoToolStripMenuItem";
-            this.showProductInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showProductInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
             this.showProductInfoToolStripMenuItem.Text = "Show Product Info";
             this.showProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showProductInfoToolStripMenuItem_Click);
             // 
@@ -135,7 +139,7 @@ namespace Inventory.Supplier_sProduct
             // 
             this.showSupplierInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSupplierInfoToolStripMenuItem.Image")));
             this.showSupplierInfoToolStripMenuItem.Name = "showSupplierInfoToolStripMenuItem";
-            this.showSupplierInfoToolStripMenuItem.Size = new System.Drawing.Size(189, 38);
+            this.showSupplierInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
             this.showSupplierInfoToolStripMenuItem.Text = "Show Supplier Info";
             this.showSupplierInfoToolStripMenuItem.Click += new System.EventHandler(this.showSupplierInfoToolStripMenuItem_Click);
             // 
@@ -252,6 +256,18 @@ namespace Inventory.Supplier_sProduct
             this.btnAddProduct.UseVisualStyleBackColor = true;
             this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
             // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(193, 6);
+            // 
+            // stockTransactionToolStripMenuItem
+            // 
+            this.stockTransactionToolStripMenuItem.Name = "stockTransactionToolStripMenuItem";
+            this.stockTransactionToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.stockTransactionToolStripMenuItem.Text = "Stock Transaction";
+            this.stockTransactionToolStripMenuItem.Click += new System.EventHandler(this.stockTransactionToolStripMenuItem_Click);
+            // 
             // frmSupplire_sProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
@@ -298,5 +314,7 @@ namespace Inventory.Supplier_sProduct
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem showProductInfoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showSupplierInfoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem3;
+        private System.Windows.Forms.ToolStripMenuItem stockTransactionToolStripMenuItem;
     }
 }

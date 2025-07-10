@@ -47,6 +47,7 @@ namespace Inventory.Supplier_sProduct.Controls
             if(Supplier_sProduct != null && Supplier_sProduct.ID.HasValue)
             {
                 _LoadForm();
+                Supplier_sProduct.Subscribe(UpdateStockLevel);
             }
             else
             {
@@ -67,6 +68,7 @@ namespace Inventory.Supplier_sProduct.Controls
             lblNumberOfProduct.Text = "??";
             lblSKU.Text = "??";
             pictureBox1.ImageLocation = null;
+            lblStockLevel.Text = "??";
         }
 
         void _LoadForm()
@@ -83,6 +85,17 @@ namespace Inventory.Supplier_sProduct.Controls
             pictureBox1.ImageLocation = (string.IsNullOrEmpty(Supplier_sProduct.ImagePath)) ?
                 Supplier_sProduct.Product.DefaultImagePath :
                 Supplier_sProduct.ImagePath;
+            lblStockLevel.Text = Supplier_sProduct.StockLevel.ToString();
+        }
+
+        public void UpdateNumberOfProduct()
+        {
+            lblNumberOfProduct.Text = Supplier_sProduct?.NumberOfProducts.ToString() ?? "??";
+        }
+
+        public void UpdateStockLevel(object sender, clsSupplierProducts.TransactionEventArgs e)
+        {
+            lblStockLevel.Text=Supplier_sProduct?.StockLevel.ToString() ?? "??";
         }
     }
 }

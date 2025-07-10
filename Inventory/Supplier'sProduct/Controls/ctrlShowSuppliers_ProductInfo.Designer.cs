@@ -43,9 +43,11 @@
             this.lbl = new System.Windows.Forms.Label();
             this.lblNumberOfProduct = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.lblSKU = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.lblSKU = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lblStockLevel = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -195,6 +197,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.lblStockLevel);
+            this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.pictureBox1);
             this.groupBox1.Controls.Add(this.lblNumberOfProduct);
             this.groupBox1.Controls.Add(this.lbl);
@@ -217,15 +221,14 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Supplier\'s Product Info";
             // 
-            // label9
+            // pictureBox1
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label9.Location = new System.Drawing.Point(308, 77);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(50, 20);
-            this.label9.TabIndex = 42;
-            this.label9.Text = "SKU:";
+            this.pictureBox1.Location = new System.Drawing.Point(586, 46);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(145, 117);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 48;
+            this.pictureBox1.TabStop = false;
             // 
             // lblSKU
             // 
@@ -237,14 +240,35 @@
             this.lblSKU.TabIndex = 43;
             this.lblSKU.Text = "??";
             // 
-            // pictureBox1
+            // label9
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(586, 46);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(145, 117);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 48;
-            this.pictureBox1.TabStop = false;
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label9.Location = new System.Drawing.Point(308, 77);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(50, 20);
+            this.label9.TabIndex = 42;
+            this.label9.Text = "SKU:";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label2.Location = new System.Drawing.Point(308, 44);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(107, 20);
+            this.label2.TabIndex = 49;
+            this.label2.Text = "Stock Level:";
+            // 
+            // lblStockLevel
+            // 
+            this.lblStockLevel.AutoSize = true;
+            this.lblStockLevel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStockLevel.Location = new System.Drawing.Point(435, 44);
+            this.lblStockLevel.Name = "lblStockLevel";
+            this.lblStockLevel.Size = new System.Drawing.Size(27, 20);
+            this.lblStockLevel.TabIndex = 50;
+            this.lblStockLevel.Text = "??";
             // 
             // ctrlShowSuppliers_ProductInfo
             // 
@@ -283,5 +307,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblSKU;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label lblStockLevel;
+        private System.Windows.Forms.Label label2;
     }
 }

@@ -46,6 +46,7 @@
     <Compile Include="clsDataAccessSettings.cs" />
     <Compile Include="clsPersonData.cs" />
     <Compile Include="clsProductData.cs" />
+    <Compile Include="clsStockTransactionData.cs" />
     <Compile Include="clsSupplierData.cs" />
     <Compile Include="clsSupplierProductsData.cs" />
     <Compile Include="clsUserData.cs" />

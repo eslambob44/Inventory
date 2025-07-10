@@ -491,5 +491,34 @@ namespace Data_Access_Layer
         }
 
 
+        static public bool? IsProductHasLowStockLevel(uint Supplier_sProductID )
+        {
+            bool? IsLowStockLevel = null;
+            try
+            {
+
+                using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    using (SqlCommand Command = new SqlCommand("SP_IsProductLowStockLevel", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+                        Command.Parameters.AddWithValue("@Supplier_sProductID", (long)Supplier_sProductID);
+                        SqlParameter outPutParameter = new SqlParameter("@IsLowStockLevel", SqlDbType.Bit);
+                        outPutParameter.Direction = ParameterDirection.Output;
+                        Command.Parameters.Add(outPutParameter);
+                        Connection.Open();
+                        Command.ExecuteNonQuery();
+                        IsLowStockLevel = (bool?)outPutParameter.Value;
+                    }
+                }
+            }catch(Exception e)
+            {
+                OnErrorOccur?.Invoke(e);
+            }
+            return IsLowStockLevel;
+
+        }
+
+
     }
 }

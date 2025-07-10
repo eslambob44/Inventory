@@ -46,6 +46,21 @@ namespace Business_Layer
             }
         }
 
+        public enum enStockLevel { LowStockLevel , HighStockLevel}
+        public enStockLevel? StockLevel
+        {
+            get
+            {
+                bool? IsLowStockLevel = IsProductHasLowStockLevel();
+                if(IsLowStockLevel.HasValue)
+                {
+                    if(IsLowStockLevel.Value) return enStockLevel.LowStockLevel;
+                    else return enStockLevel.HighStockLevel;
+                }
+                return null;
+            }
+        }
+
         static clsSupplierProducts()
         {
             clsSupplierProductsData.OnErrorOccur += clsLogger.Log;
@@ -380,6 +395,66 @@ namespace Business_Layer
                     , ProductID);
         }
 
-        
+
+        public bool AddOrRemoveFromStock(int Quantity , uint CreatedUserID)
+        {
+            clsStockTransaction transaction = new clsStockTransaction();
+            transaction.Supplier_sProductID = ID;
+            transaction.Quantity = Quantity;
+            transaction.CreatedUserID = CreatedUserID;
+            transaction.Subscribe(_HandleTransactionChangeStockLevel);
+            return transaction.Save();
+        }
+
+        public class TransactionEventArgs
+        {
+            public clsStockTransaction transaction;
+            public clsStockTransaction.TransactionEventArgs.enStockLevel StockLevel;
+            public TransactionEventArgs(clsStockTransaction transaction, clsStockTransaction.TransactionEventArgs.enStockLevel stockLevel)
+            {
+                this.transaction = transaction;
+                StockLevel = stockLevel;
+            }
+        }
+
+        private event EventHandler<TransactionEventArgs> onStockLevelChanged;
+
+        public void Subscribe(EventHandler<TransactionEventArgs> Func)
+        { onStockLevelChanged += Func; }
+        public void Unsubscribe(EventHandler<TransactionEventArgs> Func)
+        {
+            onStockLevelChanged -= Func;
+        }
+
+        void _HandleTransactionChangeStockLevel(object sender, clsStockTransaction.TransactionEventArgs e)
+        {
+            onStockLevelChanged?.Invoke(this , new TransactionEventArgs(sender as clsStockTransaction , e.StockLevel));
+        }
+
+        public DataTable ListTransactions()
+        {
+            return clsStockTransaction.ListTransactions(ID.Value);
+        }
+
+        async public Task<DataTable> ListTransactionsAsync()
+        {
+            return await clsStockTransaction.ListTransactionsAsync(ID.Value);
+        }
+
+        static public DataTable ListTransactions(uint Supplier_sProductID)
+        {
+            return clsStockTransaction.ListTransactions(Supplier_sProductID);
+        }
+
+        static async public Task<DataTable> ListTransactionsAsync(uint Supplier_sProductID)
+        {
+            return await clsStockTransaction.ListTransactionsAsync(Supplier_sProductID);
+        }
+
+        bool? IsProductHasLowStockLevel()
+        {
+            return clsSupplierProductsData.IsProductHasLowStockLevel(ID.Value);
+        }
+
     }
 }

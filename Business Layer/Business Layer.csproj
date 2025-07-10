@@ -48,6 +48,7 @@
     <Compile Include="clsCategory.cs" />
     <Compile Include="clsPerson.cs" />
     <Compile Include="clsProduct.cs" />
+    <Compile Include="clsStockTransaction.cs" />
     <Compile Include="clsSupplier.cs" />
     <Compile Include="clsSupplierProducts.cs" />
     <Compile Include="clsUser.cs" />

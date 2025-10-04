@@ -57,6 +57,11 @@ namespace Business_Layer
             CreatedUserID = null;
         }
 
+        static clsStockTransaction()
+        {
+            clsStockTransactionData.OnErrorOccur += clsLogger.Log;
+        }
+
         bool _AddNew()
         {
             uint? ID = clsStockTransactionData.AddNewTransaction(Supplier_sProductID.Value, Quantity.Value, CreatedUserID.Value);
@@ -94,7 +99,7 @@ namespace Business_Layer
 
         static public bool Delete(uint TransactionID)
         {
-            return clsStockTransactionData.DeleteTransaction(TransactionID);
+            return clsStockTransactionData.Delete(TransactionID);
         }
 
         static internal DataTable ListTransactions(uint Supplier_sProductID)

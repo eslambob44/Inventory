@@ -42,19 +42,20 @@ namespace Data_Access_Layer
             return TransactionID;
         }
 
-        static public bool DeleteTransaction(uint TransactionID)
+        static public bool Delete(long id)
         {
             bool IsDeleted = false;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    using (SqlCommand Command = new SqlCommand("SP_DeleteStockTransaction", Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_DeleteStockTransactionByid", Connection))
                     {
                         Command.CommandType = System.Data.CommandType.StoredProcedure;
-                        Command.Parameters.AddWithValue("@ID", (long)TransactionID);
+
+                        Command.Parameters.AddWithValue(@"id", id);
                         Connection.Open();
-                        IsDeleted = Command.ExecuteNonQuery()>0;
+                        IsDeleted = Command.ExecuteNonQuery() > 0;
                     }
                 }
             }

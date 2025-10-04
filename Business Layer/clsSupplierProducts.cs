@@ -240,7 +240,7 @@ namespace Business_Layer
         {
 
 
-            List<string> liWords = clsMyString.GetWords(Part);
+            List<string> liWords = Part.GetWords();
             if (liWords.Count == 0) return null;
 
 

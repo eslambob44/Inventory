@@ -98,35 +98,38 @@ namespace Data_Access_Layer
             }
             return IsDeleted;
         }
-        static public bool Find(uint SupplierID , ref string SupplierName , ref string Email
-            , ref uint? CreatedUserID)
+
+        static public bool Find(long SupplierID, ref string SupplierName, ref long CreatedUserID, ref string Email)
         {
             bool IsFound = false;
             try
             {
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select * From Suppliers 
-                                    Where SupplierID = @SupplierID";
-                    using(SqlCommand command = new SqlCommand(Query , Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_FindSupplierBySupplierID", Connection))
                     {
-                        command.Parameters.AddWithValue("@SupplierID", (long)SupplierID);
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@SupplierID", SupplierID);
                         Connection.Open();
-                        using(SqlDataReader Reader = command.ExecuteReader())
+                        using (SqlDataReader Reader = Command.ExecuteReader())
                         {
-                            if(Reader.Read())
+                            if (Reader.Read())
                             {
                                 IsFound = true;
+
                                 SupplierName = (string)Reader["SupplierName"];
-                                Email = (Reader["Email"] != DBNull.Value) ?
-                                    (string)Reader["Email"] : null;
-                                CreatedUserID = (uint)(long)Reader["CreatedUserID"];
+                                CreatedUserID = (long)Reader["CreatedUserID"];
+                                if (Reader[Email] == DBNull.Value)
+                                    Email = null;
+                                else
+                                    Email = (string)Reader["Email"];
                             }
                         }
                     }
-                } 
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 OnErrorOccur?.Invoke(ex);
             }
@@ -169,64 +172,57 @@ namespace Data_Access_Layer
 
         static public DataTable List()
         {
-            DataTable dtSuppliers = new DataTable();
+            DataTable dt = new DataTable();
             try
             {
-
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select SupplierID as [Supplier ID] 
-                                    , SupplierName as [Supplier Name] ,Email 
-                                    , [Number of Products] = 
-                                    (Select Count(*) From [Suppliere'sProducts] 
-                                    Where SupplierID = Suppliers.SupplierID)
-                                    From Suppliers;";
-                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_ListSuppliers", Connection))
                     {
+                        Command.CommandType = CommandType.StoredProcedure;
                         Connection.Open();
                         using (SqlDataReader Reader = Command.ExecuteReader())
                         {
                             if (Reader.HasRows)
                             {
-                                dtSuppliers.Load(Reader);
+                                dt.Load(Reader);
                             }
                         }
                     }
                 }
             }
-            catch (Exception ex) { OnErrorOccur?.Invoke(ex); }
-            return dtSuppliers;
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dt;
         }
-
         async static public Task<DataTable> ListAsync()
         {
-            DataTable dtSuppliers = new DataTable();
+            DataTable dt = new DataTable();
             try
             {
-
                 using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
-                    string Query = @"Select SupplierID as [Supplier ID] 
-                                    , SupplierName as [Supplier Name] ,Email 
-                                    , [Number of Products] = 
-                                    (Select Count(*) From [Suppliere'sProducts] 
-                                    Where SupplierID = Suppliers.SupplierID)
-                                    From Suppliers;";
-                    using (SqlCommand Command = new SqlCommand(Query, Connection))
+                    using (SqlCommand Command = new SqlCommand("SP_ListSuppliers", Connection))
                     {
+                        Command.CommandType = CommandType.StoredProcedure;
                         Connection.Open();
-                        using (SqlDataReader Reader = await Command.ExecuteReaderAsync())
+                        using (SqlDataReader Reader = await  Command.ExecuteReaderAsync())
                         {
                             if (Reader.HasRows)
                             {
-                                dtSuppliers.Load(Reader);
+                                dt.Load(Reader);
                             }
                         }
                     }
                 }
             }
-            catch (Exception ex) { OnErrorOccur?.Invoke(ex); }
-            return dtSuppliers;
+            catch (Exception ex)
+            {
+                OnErrorOccur?.Invoke(ex);
+            }
+            return dt;
         }
 
         static public bool IsUsedEmail(string Email)

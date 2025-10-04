@@ -41,17 +41,18 @@ namespace Inventory.Supplier_sProduct
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             this.showProductInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showSupplierInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
+            this.stockTransactionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.showTransactionHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
             this.cbCategory = new System.Windows.Forms.ComboBox();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.lblRecords = new System.Windows.Forms.Label();
             this.txtFilter = new Inventory.Controls.ctrlTextBoxFilter();
             this.btnAddProduct = new System.Windows.Forms.Button();
-            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
-            this.stockTransactionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -89,28 +90,29 @@ namespace Inventory.Supplier_sProduct
             this.showProductInfoToolStripMenuItem,
             this.showSupplierInfoToolStripMenuItem,
             this.toolStripMenuItem3,
-            this.stockTransactionToolStripMenuItem});
+            this.stockTransactionToolStripMenuItem,
+            this.showTransactionHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(197, 272);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(224, 288);
             // 
             // showSuppliers_ProductInfoToolStripMenuItem
             // 
             this.showSuppliers_ProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSuppliers_ProductInfoToolStripMenuItem.Image")));
             this.showSuppliers_ProductInfoToolStripMenuItem.Name = "showSuppliers_ProductInfoToolStripMenuItem";
-            this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.showSuppliers_ProductInfoToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
             this.showSuppliers_ProductInfoToolStripMenuItem.Text = "Show Details";
             this.showSuppliers_ProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showSuppliers_ProductInfoToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(193, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(220, 6);
             // 
             // editProductToolStripMenuItem
             // 
             this.editProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("editProductToolStripMenuItem.Image")));
             this.editProductToolStripMenuItem.Name = "editProductToolStripMenuItem";
-            this.editProductToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.editProductToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
             this.editProductToolStripMenuItem.Text = "Edit Product";
             this.editProductToolStripMenuItem.Click += new System.EventHandler(this.editProductToolStripMenuItem_Click);
             // 
@@ -118,20 +120,20 @@ namespace Inventory.Supplier_sProduct
             // 
             this.deleteProductToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("deleteProductToolStripMenuItem.Image")));
             this.deleteProductToolStripMenuItem.Name = "deleteProductToolStripMenuItem";
-            this.deleteProductToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.deleteProductToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
             this.deleteProductToolStripMenuItem.Text = "Delete Product";
             this.deleteProductToolStripMenuItem.Click += new System.EventHandler(this.deleteProductToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(193, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(220, 6);
             // 
             // showProductInfoToolStripMenuItem
             // 
             this.showProductInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showProductInfoToolStripMenuItem.Image")));
             this.showProductInfoToolStripMenuItem.Name = "showProductInfoToolStripMenuItem";
-            this.showProductInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.showProductInfoToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
             this.showProductInfoToolStripMenuItem.Text = "Show Product Info";
             this.showProductInfoToolStripMenuItem.Click += new System.EventHandler(this.showProductInfoToolStripMenuItem_Click);
             // 
@@ -139,20 +141,30 @@ namespace Inventory.Supplier_sProduct
             // 
             this.showSupplierInfoToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showSupplierInfoToolStripMenuItem.Image")));
             this.showSupplierInfoToolStripMenuItem.Name = "showSupplierInfoToolStripMenuItem";
-            this.showSupplierInfoToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
+            this.showSupplierInfoToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
             this.showSupplierInfoToolStripMenuItem.Text = "Show Supplier Info";
             this.showSupplierInfoToolStripMenuItem.Click += new System.EventHandler(this.showSupplierInfoToolStripMenuItem_Click);
             // 
-            // pictureBox1
+            // toolStripMenuItem3
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(754, 11);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(236, 118);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 15;
-            this.pictureBox1.TabStop = false;
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(220, 6);
+            // 
+            // stockTransactionToolStripMenuItem
+            // 
+            this.stockTransactionToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("stockTransactionToolStripMenuItem.Image")));
+            this.stockTransactionToolStripMenuItem.Name = "stockTransactionToolStripMenuItem";
+            this.stockTransactionToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
+            this.stockTransactionToolStripMenuItem.Text = "Stock Transaction";
+            this.stockTransactionToolStripMenuItem.Click += new System.EventHandler(this.stockTransactionToolStripMenuItem_Click);
+            // 
+            // showTransactionHistoryToolStripMenuItem
+            // 
+            this.showTransactionHistoryToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showTransactionHistoryToolStripMenuItem.Image")));
+            this.showTransactionHistoryToolStripMenuItem.Name = "showTransactionHistoryToolStripMenuItem";
+            this.showTransactionHistoryToolStripMenuItem.Size = new System.Drawing.Size(223, 38);
+            this.showTransactionHistoryToolStripMenuItem.Text = "Show Transaction History";
+            this.showTransactionHistoryToolStripMenuItem.Click += new System.EventHandler(this.showTransactionHistoryToolStripMenuItem_Click);
             // 
             // label1
             // 
@@ -164,22 +176,6 @@ namespace Inventory.Supplier_sProduct
             this.label1.Size = new System.Drawing.Size(396, 36);
             this.label1.TabIndex = 14;
             this.label1.Text = "Manage Supplier\'s Product";
-            // 
-            // btnClose
-            // 
-            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.btnClose.Location = new System.Drawing.Point(1574, 733);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(147, 43);
-            this.btnClose.TabIndex = 19;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // cbCategory
             // 
@@ -256,17 +252,32 @@ namespace Inventory.Supplier_sProduct
             this.btnAddProduct.UseVisualStyleBackColor = true;
             this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
             // 
-            // toolStripMenuItem3
+            // btnClose
             // 
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(193, 6);
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.btnClose.Location = new System.Drawing.Point(1574, 733);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(147, 43);
+            this.btnClose.TabIndex = 19;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // stockTransactionToolStripMenuItem
+            // pictureBox1
             // 
-            this.stockTransactionToolStripMenuItem.Name = "stockTransactionToolStripMenuItem";
-            this.stockTransactionToolStripMenuItem.Size = new System.Drawing.Size(196, 38);
-            this.stockTransactionToolStripMenuItem.Text = "Stock Transaction";
-            this.stockTransactionToolStripMenuItem.Click += new System.EventHandler(this.stockTransactionToolStripMenuItem_Click);
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(754, 11);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(236, 118);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 15;
+            this.pictureBox1.TabStop = false;
             // 
             // frmSupplire_sProduct
             // 
@@ -316,5 +327,6 @@ namespace Inventory.Supplier_sProduct
         private System.Windows.Forms.ToolStripMenuItem showSupplierInfoToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem3;
         private System.Windows.Forms.ToolStripMenuItem stockTransactionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem showTransactionHistoryToolStripMenuItem;
     }
 }

@@ -185,5 +185,12 @@ namespace Inventory.Supplier_sProduct
             frm.ShowDialog();
             dtProducts = clsSupplierProducts.List();
         }
+
+        private void showTransactionHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int ID = GetID();
+            frmTransactionHistory frm = new frmTransactionHistory((uint)ID);
+            frm.ShowDialog();
+        }
     }
 }

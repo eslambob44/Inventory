@@ -41,10 +41,10 @@ namespace Business_Layer
         {
             string Email, SupplierName;
             Email = SupplierName = null;
-            uint? CreatedUserID = null;
-            if (clsSupplierData.Find(SupplierID, ref SupplierName, ref Email, ref CreatedUserID))
+            long CreatedUserID = 0;
+            if (clsSupplierData.Find(SupplierID, ref SupplierName, ref CreatedUserID, ref Email ))
             {
-                return new clsSupplier(SupplierID, SupplierName, Email, CreatedUserID.Value);
+                return new clsSupplier(SupplierID, SupplierName, Email, (uint)CreatedUserID);
             }
             else return null;
         }

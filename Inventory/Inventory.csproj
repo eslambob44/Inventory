@@ -169,6 +169,12 @@
     <Compile Include="Supplier%27sProduct\frmSupplire%27sProduct.Designer.cs">
       <DependentUpon>frmSupplire%27sProduct.cs</DependentUpon>
     </Compile>
+    <Compile Include="Supplier%27sProduct\frmTransactionHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Supplier%27sProduct\frmTransactionHistory.Designer.cs">
+      <DependentUpon>frmTransactionHistory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Suppliers\Controls\ctrlShowSupplierInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -319,6 +325,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Supplier%27sProduct\frmSupplire%27sProduct.resx">
       <DependentUpon>frmSupplire%27sProduct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Supplier%27sProduct\frmTransactionHistory.resx">
+      <DependentUpon>frmTransactionHistory.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\Controls\ctrlShowSupplierInfo.resx">
       <DependentUpon>ctrlShowSupplierInfo.cs</DependentUpon>

@@ -123,7 +123,7 @@ namespace Inventory.Suppliers
 
         private void txtEmail_Validating(object sender, CancelEventArgs e)
         {
-            if(!string.IsNullOrEmpty(txtEmail.Text) && !Utility.clsValidate.IsValidEmail(txtEmail.Text))
+            if( !Utility.clsValidate.IsValidEmail(txtEmail.Text))
             {
                 errorProvider1.SetError(txtEmail, "Invalid Email");
                 e.Cancel= true;
